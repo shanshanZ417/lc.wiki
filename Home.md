@@ -1,1 +1,3 @@
-Welcome to the lc wiki!
+你他妈要失业了 
+张闪珊 
+刷题好吗
