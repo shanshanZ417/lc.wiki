@@ -41,3 +41,49 @@ class UnionFind {
 }
 ```
 * Sol 2: DFS
+```
+public class Solution {
+    public boolean validTree(int n, int[][] edges) {   
+        // Need to check whether the edge number == node number - 1
+        if(edges.length != n - 1){
+            return false;
+        }
+        List<List<Integer>> graph = new ArrayList<List<Integer>>();
+        buildGraph(graph, n, edges);
+        Set<Integer> set = new HashSet<>();
+        Queue<Integer> queue = new LinkedList<>();
+        boolean[] visited = new boolean[n];
+        queue.offer(0);
+        while (!queue.isEmpty()) {
+            Integer cur = queue.poll();
+            visited[cur] = true;
+            for (Integer i : graph.get(cur)) {
+                if (set.contains(i)) {
+                    continue;
+                }
+                if (visited[i]) {
+                    return false;
+                }
+                queue.offer(i);
+            }
+            set.add(cur);
+        }
+        for (boolean visit : visited) {
+            if (visit == false){
+                return false;
+            }
+        }
+        return true;
+    }
+    private void buildGraph(List<List<Integer>> graph, int n, int[][] edges) {
+        for (int i = 0; i < n; i++) {
+            List<Integer> node = new ArrayList<>();
+            graph.add(node);
+        }
+        for (int[] edge : edges) {
+            graph.get(edge[0]).add(edge[1]);
+            graph.get(edge[1]).add(edge[0]);
+        }
+    } 
+}   
+```
