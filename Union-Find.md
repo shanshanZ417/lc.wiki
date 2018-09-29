@@ -1,6 +1,6 @@
 [128. Longest Consecutive Sequence](#128-longest-consecutive-sequence)
-<br>[200. Number of Islands](#200-number-of-islands)
-<br>[261. Graph Valid Tree](#261-graph-valid-tree)
+<br>[❤ 200. Number of Islands ](#200-number-of-islands)
+<br>[❤ 261. Graph Valid Tree](#261-graph-valid-tree)
 <br>[305. Number of Islands II](#305-number-of-islands-ii)
 
 ### 128. Longest Consecutive Sequence
