@@ -1,10 +1,106 @@
 [200. Number of Islands](#200-number-of-islands)
 <br>[261. Graph Valid Tree](#261-graph-valid-tree)
+<br>[305. Number of Islands II](#305-number-of-islands-ii)
 
 ### 200. Number of Islands
 * Sol 1: DFS
+```
+public class Solution {
+    public int numIslands(char[][] grid) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
+            return 0;
+        }
+        int m = grid.length;
+        int n = grid[0].length;
+        int num = 0;
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == '1') {
+                    dfs(grid, i, j);
+                    num++;
+                }
+            }
+        }
+        return num;
+    }
+    private void dfs(char[][] grid, int x, int y) {
+        if (x < 0 || x > grid.length - 1 || y < 0 || y > grid[0].length - 1 || grid[x][y] != '1') {
+            return;
+        }
+        grid[x][y] = '0';
+        dfs(grid, x + 1, y);
+        dfs(grid, x - 1, y);
+        dfs(grid, x, y + 1);
+        dfs(grid, x, y - 1);
+         
+    }
+}
+```
 * Sol 2: Union Find
-
+```
+public class Solution {
+    public int numIslands(char[][] grid) {
+        if (grid == null || grid.length == 0 || grid[0].length == 0) {
+            return 0;
+        }
+        int m = grid.length;
+        int n = grid[0].length;
+        int[][] direction = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+        UnionFind uf = new UnionFind(grid);
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == '1') {
+                    int oriId = i * n + j;
+                    for (int[] dir : direction) {
+                        int newX = i + dir[0];
+                        int newY = j + dir[1];
+                        if (newX >= 0 && newX < m && newY >= 0 && newY < n && grid[newX][newY] == '1') {
+                            int newId = newX * n + newY;
+                            uf.union(oriId, newId);
+                        }
+                    }
+                }
+            }
+        }
+        return uf.count;
+    }
+}
+class UnionFind {
+    int m;
+    int n;
+    int count = 0;
+    int[] parent;
+    public UnionFind(char[][] grid) {
+        m = grid.length;
+        n = grid[0].length;
+        parent = new int[m * n];
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) {
+                if (grid[i][j] == '1') {
+                    int id = i * n + j;
+                    parent[id] = id;
+                    count++;
+                }
+            }
+        }
+    }
+    int find(int id) {
+        if (parent[id] == id) {
+            return id;
+        }
+        parent[id] = find(parent[id]);
+        return parent[id];
+    }
+    void union(int id1, int id2) {
+        int find1 = find(id1);
+        int find2 = find(id2);
+        if (find1 != find2) {
+            parent[find1] = find2; 
+            count--;
+        }
+    }
+}
+```
 
 ### 261. Graph Valid Tree
 > **Trick**
@@ -144,4 +240,56 @@ public class Solution {
     } 
 }   
 ```
-#### 11. we
+### 305. Number of Islands II
+* Sol1: Union Find
+```
+public class Solution {
+    public List<Integer> numIslands2(int m, int n, int[][] positions) {
+        List<Integer> result = new ArrayList<>();
+        if (positions == null || m == 0 || n == 0) {
+            return result;
+        }
+        UnionFind uf = new UnionFind(m, n);
+        int[][] map = new int[m][n];
+        int[][] direction = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int[] position : positions) {
+            map[position[0]][position[1]] = 1;
+            uf.count++;
+            int id1 = position[0] * n + position[1];
+            uf.parent[id1] = id1;
+            for (int[] dir : direction) {
+                int newX = dir[0] + position[0];
+                int newY = dir[1] + position[1];
+                if (newX >= 0 && newX < m && newY >= 0 && newY < n && map[newX][newY] == 1) {
+                    int id2 = newX * n + newY;
+                    uf.union(id1, id2);
+                }
+            }
+            result.add(uf.count);
+        }
+        return result;
+    }
+}
+class UnionFind {
+    int[] parent;
+    int count = 0;
+    public UnionFind(int m, int n) {
+        parent = new int[m * n];
+    }
+    void union(int id1, int id2) {
+        int find1 = find(id1);
+        int find2 = find(id2);
+        if (find1 != find2) {
+            parent[find1] = parent[find2];
+            count--;
+        }
+    }
+    int find(int id) {
+        if (parent[id] == id) {
+            return id;
+        }
+        parent[id] = find(parent[id]);
+        return parent[id];
+    }
+}
+``` 
