@@ -2,6 +2,7 @@
 <br>[❤ 200. Number of Islands ](#200-number-of-islands)
 <br>[❤ 261. Graph Valid Tree](#261-graph-valid-tree)
 <br>[305. Number of Islands II](#305-number-of-islands-ii)
+<br>[323. Number of Connected Components in an Undirected Graph](#323-number-of-connected-components-in-an-undirected-graph)
 
 ### 128. Longest Consecutive Sequence
 > **Trick**
@@ -355,3 +356,46 @@ class UnionFind {
     }
 }
 ``` 
+
+### 323. Number of Connected Components in an Undirected Graph
+* Sol 1: Union Find
+```
+class Solution {
+    public int countComponents(int n, int[][] edges) {
+        if (edges == null || edges.length == 0 || edges[0].length == 0) {
+            return n;
+        }
+        UnionFind uf = new UnionFind(n);
+        for (int[] edge : edges) {
+            uf.union(edge[0], edge[1]);
+        }
+        return uf.count;
+    }
+}
+class UnionFind {
+    int[] parent;
+    int count;
+    public UnionFind(int n){
+        parent = new int[n];
+        for (int i = 0; i < n; i++) {
+            parent[i] = i;
+        }
+        count = n;
+    }
+    void union(int id1, int id2) {
+        int find1 = find(id1);
+        int find2 = find(id2);
+        if (find1 != find2) {
+            parent[find1] = parent[find2];
+            count--;   
+        }
+    }
+    int find(int id) {
+        if (parent[id] == id) {
+            return id;
+        }
+        parent[id] = find(parent[id]);
+        return parent[id];
+    }
+}
+```
