@@ -1,12 +1,12 @@
 [200. Number of Islands](#200-number-of-islands)
 <br>[261. Graph Valid Tree](#261-graph-valid-tree)
 
-#### 200. Number of Islands
+### 200. Number of Islands
 * Sol 1: DFS
 * Sol 2: Union Find
 
 
-#### 261. Graph Valid Tree
+### 261. Graph Valid Tree
 > **Trick**
 > 1. 满足两个条件：1⃣️No cycle 2⃣️edges = node - 1
 > 2. 用BFS/DFS需要HashSet记录已经expand过的node;visited记录的是generate出来的node
