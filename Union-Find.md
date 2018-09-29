@@ -405,5 +405,6 @@ class UnionFind {
 ### 547. Friend Circles
 > **Trick**
 > 可以留意一下DFS traverse的方式。
-Sol 1: UF
-<br>Sol 2: BFS/DFS
+
+* Sol 1: UF
+* Sol 2: BFS/DFS
