@@ -1,6 +1,6 @@
 [200. Number of Islands](#number-of-islands)
 <br>[261. Graph Valid Tree](#graph-valid-tree)
-<br>[11. we](#11-.-we)
+<br>[11. we](#11.-we)
 
 #### 200. Number of Islands
 * Sol 1: DFS
