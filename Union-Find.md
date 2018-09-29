@@ -1,6 +1,68 @@
-[200. Number of Islands](#200-number-of-islands)
+[128. Longest Consecutive Sequence](#128-longest-consecutive-sequence)
+<br>[200. Number of Islands](#200-number-of-islands)
 <br>[261. Graph Valid Tree](#261-graph-valid-tree)
 <br>[305. Number of Islands II](#305-number-of-islands-ii)
+
+### 128. Longest Consecutive Sequence
+> **Trick**
+> 1. 检查duplicate number: 1⃣️update i 本身 2⃣️跳过duplicate number
+> 2. update boundary即可，不用update中间
+
+* Sol 1: use HashMap to update boundary
+```
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            return 0;
+        }
+        Map<Integer, Integer> map = new HashMap<>();
+        int result = 1;
+        for (int i : nums) {
+            if (map.containsKey(i)) {
+                continue;
+            }
+            int left = map.containsKey(i - 1) ? map.get(i - 1) : 0;
+            int right = map.containsKey(i + 1) ? map.get(i + 1) : 0;
+            int sum = left + right + 1;
+            map.put(i, sum);
+            map.put(i - left, sum);
+            map.put(i + right, sum);
+            result = Math.max(result, sum);
+        }
+        return result;
+    }
+}
+```
+Sol 2: Use HashSet to traverse(其实就是变向排序了)
+```
+class Solution {
+    public int longestConsecutive(int[] nums) {
+        if (nums == null || nums.length == 0) {
+            return 0;
+        }
+        Set<Integer> set = new HashSet<>();
+        int result = 1;
+        for (int i : nums) {
+            set.add(i);
+        }
+        for (int i : nums) {
+            if (set.remove(i)) {
+                int left = i;
+                while(set.remove(left - 1)) {
+                    left--;
+                }
+                int right = i;
+                while(set.remove(right + 1)) {
+                    right++;
+                }
+                int sum = (i - left) + (right - i) + 1;
+                result = Math.max(result, sum);
+            }
+        }
+        return result;
+    }
+}
+```
 
 ### 200. Number of Islands
 * Sol 1: DFS
