@@ -3,7 +3,7 @@
 <br>[❤ 261. Graph Valid Tree](#261-graph-valid-tree)
 <br>[305. Number of Islands II](#305-number-of-islands-ii)
 <br>[323. Number of Connected Components in an Undirected Graph](#323-number-of-connected-components-in-an-undirected-graph)
-<br>[547. Friend Circles]
+<br>[547. Friend Circles](#547-friend-circles)
 
 ### 128. Longest Consecutive Sequence
 > **Trick**
@@ -401,3 +401,9 @@ class UnionFind {
 }
 ```
 * Sol 2/3: DFS/BFS space complexity太高，把edges存成HashMap/ArrayList
+
+### 547. Friend Circles
+> ** Trick **
+> 可以留意一下DFS traverse的方式。
+Sol 1: UF
+Sol 2: BFS/DFS
