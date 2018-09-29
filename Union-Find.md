@@ -4,12 +4,15 @@
 
 
 #### 261. Graph Valid Tree
+> **Trick**
+> 1. 满足两个条件：1⃣️No cycle 2⃣️edges = node - 1
+> 2. 用BFS/DFS需要HashSet记录已经traverse过的node
+
 * Sol1: Union Find
 ```
 public class Solution {
     public boolean validTree(int n, int[][] edges) {
         UnionFind uf = new UnionFind(n, edges);
-        
         for (int[] edge : edges) {
             int find1 = uf.find(edge[0]);
             int find2 = uf.find(edge[1]);
@@ -74,6 +77,57 @@ public class Solution {
             }
         }
         return true;
+    }
+    private void buildGraph(List<List<Integer>> graph, int n, int[][] edges) {
+        for (int i = 0; i < n; i++) {
+            List<Integer> node = new ArrayList<>();
+            graph.add(node);
+        }
+        for (int[] edge : edges) {
+            graph.get(edge[0]).add(edge[1]);
+            graph.get(edge[1]).add(edge[0]);
+        }
+    } 
+}   
+```
+* Sol 3: BFS
+```
+public class Solution {
+    public boolean validTree(int n, int[][] edges) {
+        if(edges.length != n - 1){
+            return false;
+        }
+        List<List<Integer>> graph = new ArrayList<List<Integer>>();
+        buildGraph(graph, n, edges);
+        boolean[] visited = new boolean[n];
+        Set<Integer> set = new HashSet<>();
+        if (dfs(0, visited, graph, set) == true) {
+            return false;
+        }
+        for (boolean visit : visited) {
+            if (visit == false) {
+                return false;
+            }
+        }
+        return true;
+    }
+    private boolean dfs(int cur, boolean[] visited, List<List<Integer>> graph, Set<Integer> set) {
+        visited[cur] = true;
+        set.add(cur);
+        for (Integer node : graph.get(cur)) {
+            if (set.contains(node)){
+                continue;
+            }
+            if (visited[node]) {
+                return true;
+            } else {
+                if (dfs(node, visited, graph, set)) {
+                    return true;
+                }
+            }
+        }
+        set.remove(cur);
+        return false;
     }
     private void buildGraph(List<List<Integer>> graph, int n, int[][] edges) {
         for (int i = 0; i < n; i++) {
