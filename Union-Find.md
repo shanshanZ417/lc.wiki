@@ -1,13 +1,15 @@
-[200. Number of Islands](Number of Islands)
+[200. Number of Islands](#number-of-islands)
+<br>[261. Graph Valid Tree](#graph-valid-tree)
+
 #### 200. Number of Islands
-* Sol1: DFS
-* Sol2: Union Find
+* Sol 1: DFS
+* Sol 2: Union Find
 
 
 #### 261. Graph Valid Tree
 > **Trick**
 > 1. 满足两个条件：1⃣️No cycle 2⃣️edges = node - 1
-> 2. 用BFS/DFS需要HashSet记录已经traverse过的node
+> 2. 用BFS/DFS需要HashSet记录已经expand过的node;visited记录的是generate出来的node
 
 * Sol1: Union Find
 ```
@@ -44,7 +46,7 @@ class UnionFind {
     }
 }
 ```
-* Sol 2: DFS
+* Sol2: BFS
 ```
 public class Solution {
     public boolean validTree(int n, int[][] edges) {   
@@ -91,7 +93,7 @@ public class Solution {
     } 
 }   
 ```
-* Sol 3: BFS
+* Sol3: DFS
 ```
 public class Solution {
     public boolean validTree(int n, int[][] edges) {
