@@ -1,3 +1,4 @@
+[200. Number of Islands](Number of Islands)
 #### 200. Number of Islands
 * Sol1: DFS
 * Sol2: Union Find
