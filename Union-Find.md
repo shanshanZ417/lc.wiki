@@ -399,3 +399,4 @@ class UnionFind {
     }
 }
 ```
+* Sol 2/3: DFS/BFS space complexity太高，把edges存成HashMap/ArrayList
