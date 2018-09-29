@@ -403,7 +403,7 @@ class UnionFind {
 * Sol 2/3: DFS/BFS space complexity太高，把edges存成HashMap/ArrayList
 
 ### 547. Friend Circles
-> ** Trick **
+> **Trick**
 > 可以留意一下DFS traverse的方式。
 Sol 1: UF
-Sol 2: BFS/DFS
+<br>Sol 2: BFS/DFS
