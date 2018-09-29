@@ -33,7 +33,7 @@ class Solution {
     }
 }
 ```
-Sol 2: Use HashSet to traverse(其实就是变向排序了)
+* Sol 2: Use HashSet to traverse(其实就是变向排序了)
 ```
 class Solution {
     public int longestConsecutive(int[] nums) {
