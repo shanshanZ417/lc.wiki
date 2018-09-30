@@ -4,6 +4,7 @@
 <br>[305. Number of Islands II](#305-number-of-islands-ii)
 <br>[323. Number of Connected Components in an Undirected Graph](#323-number-of-connected-components-in-an-undirected-graph)
 <br>[547. Friend Circles](#547-friend-circles)
+<br>[684. Redundant Connection](684-redundant-connection)
 
 ### 128. Longest Consecutive Sequence
 > **Trick**
@@ -408,3 +409,7 @@ class UnionFind {
 
 * Sol 1: UF
 * Sol 2: BFS/DFS
+
+### 684. Redundant Connection
+> **Trick**
+> same as 261
