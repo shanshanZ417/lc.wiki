@@ -417,10 +417,11 @@ class UnionFind {
 
 ### 721. Accounts Merge
 > **Trick**
-> 1⃣️比较复杂的union find对应关系 
+> <br> 1⃣️比较复杂的union find对应关系 
 >  - 由于name重复，转换成index，作为union find的id
 >  - 由于要find parent, 需要email到id的映射
-> “要看到union find真正union和find的是什么！”
+> <br> 
+> “要看到union find真正union和find的是什么!”
 
 * Sol 1: Union Find
 ```
