@@ -5,6 +5,7 @@
 <br>[323. Number of Connected Components in an Undirected Graph](#323-number-of-connected-components-in-an-undirected-graph)
 <br>[547. Friend Circles](#547-friend-circles)
 <br>[684. Redundant Connection](#684-redundant-connection)
+<br>[❤ 721. Accounts Merge](#721-accounts-merge)
 
 ### 128. Longest Consecutive Sequence
 > **Trick**
@@ -413,3 +414,86 @@ class UnionFind {
 ### 684. Redundant Connection
 > **Trick**
 > same as 261
+
+### 721. Accounts Merge
+> **Trick**
+> 1⃣️比较复杂的union find对应关系 
+>  - 由于name重复，转换成index，作为union find的id
+>  - 由于要find parent, 需要email到id的映射
+> “要看到union find真正union和find的是什么！”
+
+* Sol 1: Union Find
+```
+class Solution {
+    public List<List<String>> accountsMerge(List<List<String>> accounts) {
+        UnionFind uf = new UnionFind(accounts.size());
+        List<List<String>> result = new ArrayList<List<String>>();
+        Map<String, List<Integer>> emailToId = emailToIds(accounts);
+        for (String email : emailToId.keySet()) {
+            List<Integer> ids = emailToId.get(email);
+            for (int i = 1; i < ids.size(); i++) {
+                uf.union(ids.get(0), ids.get(i));
+            }
+        }
+        Map<Integer, Set<String>> idToEmail = idToEmails(accounts, uf);
+        for (Integer id : idToEmail.keySet()) {
+            List<String> cur = new ArrayList(idToEmail.get(id));
+            Collections.sort(cur);
+            cur.add(0, accounts.get(id).get(0));
+            result.add(cur);
+        }
+        return result;
+    }
+
+     // Map email address to multiple id(index of name)
+    private Map<String, List<Integer>> emailToIds(List<List<String>> accounts) {
+        Map<String, List<Integer>> emailToId = new HashMap<>();
+        for (int i = 0; i < accounts.size(); i++) {
+            List<String> account = accounts.get(i); 
+            for (int j = 1; j < account.size(); j++) {
+                List<Integer> ids = emailToId.getOrDefault(account.get(j), new ArrayList<Integer>());
+                ids.add(i);
+                emailToId.put(account.get(j), ids);
+            }
+        }
+        return emailToId;
+    }
+    private Map<Integer, Set<String>> idToEmails(List<List<String>> accounts, UnionFind uf) {
+        Map<Integer, Set<String>> idToEmail = new HashMap<>();
+        for (int i = 0; i < accounts.size(); i++) {
+            List<String> account = accounts.get(i);
+            int root = uf.find(i);
+            Set<String> emails = idToEmail.getOrDefault(root, new HashSet<String>());
+            for (int j = 1; j < account.size(); j++) {
+                emails.add(account.get(j));
+            }
+            idToEmail.put(root, emails);
+        }
+        return idToEmail;
+    }
+
+}
+class UnionFind {
+    int[] parent;
+    public UnionFind(int n) {
+        parent = new int[n];
+        for (int id = 0; id < n; id++) {
+            parent[id] = id;
+        }
+    }
+    int find(int id) {
+        if (parent[id] == id) {
+            return id;
+        }
+        parent[id] = find(parent[id]);
+        return parent[id];
+    }
+    void union(int id1, int id2) {
+        int find1 = find(id1);
+        int find2 = find(id2);
+        if (find1 != find2) {
+            parent[find2] = find1;
+        }
+    }
+}
+```
