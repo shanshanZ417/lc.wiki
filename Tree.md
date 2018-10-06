@@ -51,8 +51,7 @@ class Solution {
 ```
 
 ### 102. Binary Tree Level Order Traversal
-
-Sol 1: BFS(Queue)
+* Sol 1: BFS(Queue)
 ```
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
