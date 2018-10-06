@@ -85,18 +85,10 @@ class Solution {
 ### 103. Binary Tree Zigzag Level Order Traversal
 > **Trick**
 > 1. 记得ArrayList有可以用index插值的方法。
+> 2. 使用ArrayList的index=0插值法时，使用LinkedList作为ArrayList implementation,在开头插值是O(1)。
 
 * Sol 1: Queue
 ```
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode(int x) { val = x; }
- * }
- */
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
@@ -108,7 +100,7 @@ class Solution {
         int layer = 1;
         while (!queue.isEmpty()) {
             int size = queue.size();
-            List<Integer> list = new ArrayList<>();
+            List<Integer> list = new LinkedList<>();
             for (int i = 0; i < size; i++) {
                 TreeNode cur = queue.poll();
                 if (layer %2 == 1) {
@@ -132,15 +124,6 @@ class Solution {
 ```
 * Sol 2: Recursion[❤]不知道算不算个好解法，但是从没想过在这种level的traverse中使用recursion。（但事实上，tree相关的题目/定义都是recursion相关）
 ```
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode(int x) { val = x; }
- * }
- */
 class Solution {
     public List<List<Integer>> zigzagLevelOrder(TreeNode root) {
         List<List<Integer>> result = new ArrayList<>();
