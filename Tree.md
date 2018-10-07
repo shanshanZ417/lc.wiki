@@ -192,3 +192,61 @@ class Solution {
     }
 }
 ```
+
+### 105. Construct Binary Tree from Preorder and Inorder Traversal
+* Sol 1: Recursion?
+```
+class Solution {
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        return helper(0, 0, inorder.length - 1, preorder, inorder);
+    }
+    private TreeNode helper(int root, int start, int end, int[] preorder, int[] inorder) {
+        if (start > end) {
+            return null;
+        }
+        TreeNode cur = new TreeNode(preorder[root]);
+        int index = start;
+        for (int i = start; i <= end; i++) {
+            if (inorder[i] == cur.val) {
+                index = i;
+                break;
+            }
+        }
+        cur.left = helper(root + 1, start, index - 1, preorder, inorder);
+        cur.right = helper(root + index - start + 1, index + 1, end, preorder, inorder);
+        return cur;
+    }
+}
+```
+
+### 106. Construct Binary Tree from Inorder and Postorder Traversal
+* Sol 1:
+```
+class Solution {
+    public TreeNode buildTree(int[] inorder, int[] postorder) {
+        return helper(postorder.length - 1, 0, inorder.length - 1, inorder, postorder);
+    }
+    private TreeNode helper(int cur, int start, int end, int[] inorder, int[] postorder) {
+        if (start > end) {
+            return null;
+        }
+        TreeNode node = new TreeNode(postorder[cur]);
+        int index = start;
+        for (int i = start; i <= end; i++) {
+            if (inorder[i] == node.val) {
+                index = i;
+                break;
+            }
+        }
+        node.left = helper(cur - end + index - 1, start, index - 1, inorder, postorder);
+        node.right = helper(cur - 1, index + 1, end, inorder, postorder);
+        return node;
+    } 
+}
+```
+
+### 107. Binary Tree Level Order Traversal II
+* Sol 1: 
+```
+
+```
