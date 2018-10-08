@@ -246,10 +246,7 @@ class Solution {
 ```
 
 ### 107. Binary Tree Level Order Traversal II
-* Sol 1: 
-```
-
-```
+就是I的reverse。 
 
 ### 144. Binary Tree Preorder Traversal
 * Sol 1: Recursion
@@ -297,6 +294,24 @@ class Solution {
 }
 
 // Version2 - stack只存right node，把left当作cur pointer直接使用。
+class Solution {
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        Deque<TreeNode> stack = new LinkedList<>();
+        TreeNode cur = root;
+        while (cur != null) {
+            result.add(cur.val);
+            if (cur.right != null) {
+                stack.offerLast(cur.right);
+            }
+            cur = cur.left;
+            if (cur == null && !stack.isEmpty()) {
+                cur = stack.pollLast();
+            }
+        }
+        return result;
+    }
+}
 ```
 
 ### 145. Binary Tree Postorder Traversal
