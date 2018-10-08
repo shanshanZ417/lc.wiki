@@ -1,11 +1,11 @@
 [94. Binary Tree Inorder Traversal](#94-binary-tree-inorder-traversal)
-<br>[102. Binary Tree Level Order Traversal](#102-binary-tree-level-order-traversal)
-<br>[❤ 103. Binary Tree Zigzag Level Order Traversal](#103-binary-tree-zigzag-level-order-traversal)
-<br>[105. Construct Binary Tree from Preorder and Inorder Traversal](#105-construct-binary-tree-from-preorder-and-inorder-traversale)
-<br>[106. Construct Binary Tree from Inorder and Postorder Traversal](#106-construct-binary-tree-from-inorder-and-postorder-traversal)
-<br>[107. Binary Tree Level Order Traversal II](#107-binary-tree-level-order-traversal-iI)
 <br>[144. Binary Tree Preorder Traversal](#144-binary-tree-preorder-traversal)
 <br>[145. Binary Tree Postorder Traversal](#145-binary-tree-postorder-traversal)
+<br>[102. Binary Tree Level Order Traversal](#102-binary-tree-level-order-traversal)
+<br>[❤ 103. Binary Tree Zigzag Level Order Traversal](#103-binary-tree-zigzag-level-order-traversal)
+<br>[107. Binary Tree Level Order Traversal II](#107-binary-tree-level-order-traversal-iI)
+<br>[105. Construct Binary Tree from Preorder and Inorder Traversal](#105-construct-binary-tree-from-preorder-and-inorder-traversale)
+<br>[106. Construct Binary Tree from Inorder and Postorder Traversal](#106-construct-binary-tree-from-inorder-and-postorder-traversal)
 <br>[889. Construct Binary Tree from Preorder and Postorder Traversal](#889-construct-binary-tree-from-preorder-and-postorder-traversal)
 
 ### 94. Binary Tree Inorder Traversal
