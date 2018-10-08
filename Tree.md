@@ -270,8 +270,10 @@ class Solution {
     }
 }
 ```
-* Sol 2: Iteratively
+* Sol 2: Iteratively 因为顺序是root左右，需要先把root打出来。因此需要存储right，否则我们就无法跟踪right node是啥了（因为他们的parent已经traverse过了没有放在stack中的意义）。
+个人认为version2更加符合逻辑。
 ```
+// Version1 - stack存left和right node
 class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
         List<Integer> result = new ArrayList<>();
@@ -293,18 +295,22 @@ class Solution {
         return result;
     }
 }
+
+// Version2 - stack只存right node，把left当作cur pointer直接使用。
 ```
 
 ### 145. Binary Tree Postorder Traversal
 
-* Sol 2: Iteratively
+* Sol 2: Iteratively 相当于preorder的reverse版本
 ```
+// Version1 - stack存储left和right node
 class Solution {
     public List<Integer> postorderTraversal(TreeNode root) {
         LinkedList<Integer> ans = new LinkedList<>();
         Stack<TreeNode> stack = new Stack<>();
-        if (root == null) return ans;
-
+        if (root == null) {
+            return ans;
+        }
         stack.push(root);
         while (!stack.isEmpty()) {
             TreeNode cur = stack.pop();
@@ -317,6 +323,25 @@ class Solution {
             } 
         }
         return ans;
+    }
+}
+// Version2- stack只存储left node
+class Solution {
+    public List<Integer> postorderTraversal(TreeNode root) {
+        List<Integer> result = new LinkedList<>();
+        Deque<TreeNode> stack = new LinkedList<>();
+        TreeNode cur = root;
+        while (cur != null) {
+            result.add(0, cur.val);
+            if (cur.left != null) {
+                stack.offerLast(cur.left);
+            }
+            cur = cur.right;
+            if (cur == null && !stack.isEmpty()) {
+                cur = stack.pollLast();
+            }
+        }
+        return result;
     }
 }
 ```
