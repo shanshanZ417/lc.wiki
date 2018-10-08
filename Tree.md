@@ -272,5 +272,51 @@ class Solution {
 ```
 * Sol 2: Iteratively
 ```
+class Solution {
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        if (root == null) {
+            return result;
+        }
+        Deque<TreeNode> stack = new LinkedList<>();
+        stack.offerLast(root);
+        while (!stack.isEmpty()) {
+            TreeNode cur = stack.pollLast();
+            result.add(cur.val);
+            if (cur.right != null) {
+                stack.offerLast(cur.right);
+            }
+            if (cur.left != null) {
+                stack.offerLast(cur.left);
+            }
+        }
+        return result;
+    }
+}
+```
 
+### 145. Binary Tree Postorder Traversal
+
+* Sol 2: Iteratively
+```
+class Solution {
+    public List<Integer> postorderTraversal(TreeNode root) {
+        LinkedList<Integer> ans = new LinkedList<>();
+        Stack<TreeNode> stack = new Stack<>();
+        if (root == null) return ans;
+
+        stack.push(root);
+        while (!stack.isEmpty()) {
+            TreeNode cur = stack.pop();
+            ans.addFirst(cur.val);
+            if (cur.left != null) {
+                stack.push(cur.left);
+            }
+            if (cur.right != null) {
+                stack.push(cur.right);
+            } 
+        }
+        return ans;
+    }
+}
 ```
