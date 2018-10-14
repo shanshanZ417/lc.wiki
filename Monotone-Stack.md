@@ -4,6 +4,7 @@ https://zhuanlan.zhihu.com/p/26465701
 [❤ 496. Next Greater Element I](#496-next-greater-element-i)
 <br>[84. Largest Rectangle in Histogram](#84-largest-rectangle-in-histogram)
 <br>[85. Maximal Rectangle](#85-maximal-rectangle)
+<br>[42. Trapping Rain Water](#42-trapping-rain-water)
 
 ### 496. Next Greater Element I
 ```
@@ -87,6 +88,28 @@ class Solution {
             stack.offerLast(i);
         }
         return area;
+    }
+}
+```
+
+### 42. Trapping Rain Water
+```
+class Solution {
+    public int trap(int[] height) {
+        Deque<Integer> stack = new LinkedList<>();
+        int water = 0;
+        for (int i = 0; i < height.length; i++) {
+            while (!stack.isEmpty() && height[i] > height[stack.peekLast()]) {
+                int cur = stack.pollLast();
+                if (!stack.isEmpty()) {
+                    int h = Math.min(height[i], height[stack.peekLast()]);
+                    int area = (h - height[cur]) * (i - stack.peekLast() - 1); 
+                    water += area;
+                }
+            }
+            stack.offerLast(i);
+        }
+        return water;
     }
 }
 ```
