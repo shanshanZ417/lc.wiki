@@ -7,7 +7,10 @@ Divide & Conquer:
 [100. Same Tree]
 [101. Symmetric Tree]
 [104. Maximum Depth of Binary Tree](#104-maximum-depth-of-binary-tree)
+[105. Construct Binary Tree from Preorder and Inorder Traversal]
 [108. Convert Sorted Array to Binary Search Tree]
+[116. Populating Next Right Pointers in Each Node]
+[124. Binary Tree Maximum Path Sum]
 # Graph
 [200. Number of Islands](https://github.com/shanshanZ417/lc/wiki/Union-Find#200-number-of-islands)
 [695. Max Area of Island]
@@ -56,6 +59,32 @@ class Solution {
         return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
     }
 }
+
+### 105. Construct Binary Tree from Preorder and Inorder Traversal
+* Sol 1: DFS(Recursion)
+```
+class Solution {
+    public TreeNode buildTree(int[] preorder, int[] inorder) {
+        return helper(0, 0, inorder.length - 1, preorder, inorder);
+    }
+    private TreeNode helper(int root, int start, int end, int[] preorder, int[] inorder) {
+        if (start > end) {
+            return null;
+        }
+        TreeNode cur = new TreeNode(preorder[root]);
+        int index = start;
+        for (int i = start; i <= end; i++) {
+            if (inorder[i] == cur.val) {
+                index = i;
+                break;
+            }
+        }
+        cur.left = helper(root + 1, start, index - 1, preorder, inorder);
+        cur.right = helper(root + index - start + 1, index + 1, end, preorder, inorder);
+        return cur;
+    }
+}
+```
 ```
 ### 108. Convert Sorted Array to Binary Search Tree 
 * Sol 1: Divide& Conquer
@@ -117,6 +146,103 @@ class Solution {
         return Math.max(helper(node.left), helper(node.right)) + 1;
     }
 }
+```
+### 116. Populating Next Right Pointers in Each Node
+* Sol 1: DFS(Recursion)
+```
+public class Solution {
+    public void connect(TreeLinkNode root) {
+        if (root == null) {
+            return;
+        }
+        if (root.left != null) {
+            root.left.next = root.right;
+            if (root.next != null) {
+                root.right.next = root.next.left;
+            }
+        }
+        connect(root.left);
+        connect(root.right);
+    }
+}
+```
+* Sol 2: Iterative
+public class Solution {
+    public void connect(TreeLinkNode root) {
+        if (root == null) {
+            return;
+        }
+        TreeLinkNode head = root;
+        TreeLinkNode cur = root;
+        while (head.left != null) {
+          cur = head;
+          while (cur != null) {
+            cur.left.next = cur.right;
+            if (cur.next != null) {
+              cur.right.next = cur.next.left;
+            } else {
+              cur.right.next = null;
+            }
+            cur = cur.next;
+          }
+            head = head.left;
+        }
+    }
+}
+```
+* Sol 3: Iterative(with Queue)
+```
+public class Solution {
+    public void connect(TreeLinkNode root) {
+        if (root == null) {
+        	return;
+        }
+       	Queue<TreeLinkNode> queue = new LinkedList<>();
+       	queue.offer(root);
+       	while (!queue.isEmpty()) {
+       		int size = queue.size();
+       		TreeLinkNode prev = null;
+       		while (size > 0) {
+       			TreeLinkNode cur = queue.poll();
+       			if (prev != null) {
+       				prev.next = cur;                        
+       			}
+       			if (cur.left != null) {
+       				queue.offer(cur.left);
+       			}
+       			if (cur.right != null) {
+       				queue.offer(cur.right);
+       			}
+       			prev = cur;
+       			size--;
+       		}
+       		prev.right = null;
+       	}
+    }
+}
+```
+
+### 124. Binary Tree Maximum Path Sum
+* Sol 1: Divide& Conquer
+```
+class Solution {
+    int max = Integer.MIN_VALUE;
+    public int maxPathSum(TreeNode root) {
+        helper(root);
+        return max;
+    }
+    private int helper(TreeNode root) {
+        if (root == null) {
+            return 0;
+        }
+        int left = Math.max(0, helper(root.left));  
+        int right = Math.max(0, helper(root.right));
+        int cur = left + right + root.val;
+        max = Math.max(cur, max);
+        return Math.max(left, right) + root.val;
+    }
+}
+
 ```
 
 ### 695. Max Area of Island
