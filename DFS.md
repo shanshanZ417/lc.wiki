@@ -21,9 +21,11 @@ Divide & Conquer:
 [207. Course Schedule] 
 [695. Max Area of Island]
 # String/ List 
+[❤ 332. Reconstruct Itinerary](#332-reconstruct-itinerary)
 [339. Nested List Weight Sum]
 [394. Decode String]
 [690. Employee Importance]
+
 # Tree
 ### 100. Same Tree
 * Sol 1: Divide&Conquer 
@@ -530,6 +532,43 @@ class Solution {
 ```
 
 # String
+### 332. Reconstruct Itinerary
+> **Trick**
+> 1. LeetCode关于有向图的题只有两道Course Schedule和Course Schedule II，而那两道是关于有向图的顶点的遍历的，而本题是关于有向图的边的遍历。
+> 2. Euler Circuit(https://www.youtube.com/watch?v=REfC1-igKHQ)
+> 3. Concurrency Exception 
+> ```for (String dest : map.get(start)) { . map.get(start).remove(dest); ...}```
+> 这样相当于一遍遍历一遍改变list里面的值，会发生concurrecy问题。需要List<String> = map.get(start)再用普通for loop来改变。
+> 4. 解法本身相当于：遍历，如果最先没有票的肯定是放在最后的destination，遍历完再回溯把答案都加入。
+
+* Sol 1: DFS 
+```
+class Solution {
+    public List<String> findItinerary(String[][] tickets) {
+        List<String> result = new ArrayList<>();
+        Map<String, List<String>> map = new HashMap<>();
+        for (String[] ticket : tickets) {
+            if (!map.containsKey(ticket[0])) {
+                map.put(ticket[0], new ArrayList<String>());
+            }
+            map.get(ticket[0]).add(ticket[1]);
+        }
+        for (String str : map.keySet()){
+            Collections.sort(map.get(str));
+        }
+        helper("JFK", map, result);
+        return result;
+    } 
+    private void helper(String start, Map<String, List<String>> map, List<String> result) {
+        List<String> list = map.get(start);
+        while (list != null && list.size() > 0) {
+            String dest = list.remove(0);
+            helper(dest, map, result);
+        }
+        result.add(0, start);
+    }
+}
+```
 ### 339. Nested List Weight Sum
 > **Trick**
 > 1. 原来的recursion中是用global variable，但以下sol1要快1ms。
