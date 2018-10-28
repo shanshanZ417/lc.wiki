@@ -7,14 +7,23 @@ Divide & Conquer:
 [100. Same Tree]
 [101. Symmetric Tree]
 [104. Maximum Depth of Binary Tree](#104-maximum-depth-of-binary-tree)
-[105. Construct Binary Tree from Preorder and Inorder Traversal]
 [108. Convert Sorted Array to Binary Search Tree]
+[109. Convert Sorted List to Binary Search Tree]
+[111. Minimum Depth of Binary Tree]
+[112. Path Sum]
+[114. Flatten Binary Tree to Linked List]
 [116. Populating Next Right Pointers in Each Node]
 [124. Binary Tree Maximum Path Sum]
+[❤ 199. Binary Tree Right Side View]
 # Graph
+[113. Clone Graph]
 [200. Number of Islands](https://github.com/shanshanZ417/lc/wiki/Union-Find#200-number-of-islands)
+[207. Course Schedule] 
 [695. Max Area of Island]
-
+# String/ List 
+[339. Nested List Weight Sum]
+[394. Decode String]
+[690. Employee Importance]
 # Tree
 ### 100. Same Tree
 * Sol 1: Divide&Conquer 
@@ -59,32 +68,8 @@ class Solution {
         return Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
     }
 }
+```
 
-### 105. Construct Binary Tree from Preorder and Inorder Traversal
-* Sol 1: DFS(Recursion)
-```
-class Solution {
-    public TreeNode buildTree(int[] preorder, int[] inorder) {
-        return helper(0, 0, inorder.length - 1, preorder, inorder);
-    }
-    private TreeNode helper(int root, int start, int end, int[] preorder, int[] inorder) {
-        if (start > end) {
-            return null;
-        }
-        TreeNode cur = new TreeNode(preorder[root]);
-        int index = start;
-        for (int i = start; i <= end; i++) {
-            if (inorder[i] == cur.val) {
-                index = i;
-                break;
-            }
-        }
-        cur.left = helper(root + 1, start, index - 1, preorder, inorder);
-        cur.right = helper(root + index - start + 1, index + 1, end, preorder, inorder);
-        return cur;
-    }
-}
-```
 ```
 ### 108. Convert Sorted Array to Binary Search Tree 
 * Sol 1: Divide& Conquer
@@ -102,6 +87,53 @@ class Solution {
         node.left = helper(start, mid - 1, nums);
         node.right = helper(mid + 1, end, nums);
         return node;        
+    }
+}
+```
+### 109. Convert Sorted List to Binary Search Tree
+* Sol 1: Divide& Conquer
+class Solution {
+    public TreeNode sortedListToBST(ListNode head) {
+       return helper(head, null);
+    }   
+    private TreeNode helper(ListNode start, ListNode end) {
+        if(start==end) return null;
+        ListNode slow = start;
+        ListNode fast = start;
+        while (fast.next != end && fast.next.next != end) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        TreeNode node = new TreeNode(slow.val);
+        node.left = helper(start, slow);
+        node.right = helper(slow.next, end);
+        return node;
+    }
+}
+* Sol 2: Divide& Conquer-只用原函数recursion，容易错，不如带入start&end
+```
+class Solution {
+    public TreeNode sortedListToBST(ListNode head) {
+        if (head == null) {
+            return null;
+        } 
+        ListNode slow = head;
+        ListNode fast = head;
+        ListNode prev = null;
+        while (fast.next != null && fast.next.next != null) {
+            prev = slow;
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        TreeNode node = new TreeNode(slow.val);
+        if (prev != null) {
+            prev.next = null;
+        } else {
+            head = null;
+        }
+        node.left = sortedListToBST(head);
+        node.right = sortedListToBST(slow.next);
+        return node;
     }
 }
 ```
@@ -147,6 +179,84 @@ class Solution {
     }
 }
 ```
+### 111. Minimum Depth of Binary Tree
+* Sol 1: Divide& Conquer
+```
+class Solution {
+    public int minDepth(TreeNode root) {
+        if(root == null) {
+            return 0;
+        }
+        int left = minDepth(root.left);
+        int right = minDepth(root.right);
+        return (left == 0 || right == 0) ? left + right + 1 : Math.min(left, right) + 1;
+    }
+}
+```
+### 112. Path Sum
+* Sol 1: Divide& Conquer 
+```
+class Solution {
+    public boolean hasPathSum(TreeNode root, int sum) {
+        if(root == null) {
+            return false;
+        }
+        if (root.left == null && root.right == null) {
+            return sum - root.val == 0;
+        }
+        return hasPathSum(root.left, sum - root.val) || hasPathSum(root.right, sum - root.val);
+    }
+}
+```
+### 114. Flatten Binary Tree to Linked List
+* Sol 1: Iterative
+```
+class Solution {
+    public void flatten(TreeNode root) {
+        if (root == null) {
+            return;
+        }
+        Deque<TreeNode> stack = new LinkedList<>();
+        stack.offerLast(root);
+        while (!stack.isEmpty()) {
+            TreeNode cur = stack.pollLast();
+            if (cur.right != null) {
+                stack.offerLast(cur.right);
+            }
+            if (cur.left != null) {
+                stack.offerLast(cur.left);
+            }
+            if (!stack.isEmpty()) {
+                cur.right = stack.peekLast();
+            } else {
+                cur.right = null;
+            }
+            cur.left = null;
+        }
+        
+    }
+}
+```
+* Sol2: Divide& Conquer
+```
+class Solution {
+    public void flatten(TreeNode root) {
+        if (root == null) {
+            return;
+        }
+        flatten(root.left);
+        flatten(root.right);
+        TreeNode right = root.right;
+        root.right = root.left;
+        root.left = null;
+        while(root.right != null) {
+            root = root.right;
+        }
+        root.right = right;
+    }
+}
+```
+
 ### 116. Populating Next Right Pointers in Each Node
 * Sol 1: DFS(Recursion)
 ```
@@ -242,9 +352,143 @@ class Solution {
         return Math.max(left, right) + root.val;
     }
 }
-
 ```
-
+### 199. Binary Tree Right Side View
+* Sol 1: DFS (Recursion)
+```
+class Solution {
+    public List<Integer> rightSideView(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        helper(root, result, 0);
+        return result;
+    }
+    private void helper(TreeNode node, List<Integer> result, int cur) {
+        if (node == null) {
+            return;
+        }
+        if (cur == result.size()) {
+            result.add(node.val);
+        }
+        helper(node.right, result, cur + 1);
+        helper(node.left, result, cur + 1);
+    }   
+}
+```
+* Sol 2: Level traversal
+```
+class Solution {
+    public List<Integer> rightSideView(TreeNode root) {
+        List<Integer> result = new ArrayList<>();
+        if (root == null) {
+            return result;
+        }
+        Queue<TreeNode> queue = new LinkedList<>();
+        queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size();
+            for (int i = 0; i < size; i++) {
+                TreeNode cur = queue.poll();
+                if (i == size - 1) {
+                    result.add(cur.val);
+                }
+                if (cur.left != null) {
+                    queue.offer(cur.left);
+                }
+                if (cur.right != null) {
+                    queue.offer(cur.right);
+                }
+            }
+        }
+        return result;
+    }
+}
+```
+### 257. Binary Tree Paths
+* Sol 1: DFS (Recursion)
+```
+class Solution {
+    public List<String> binaryTreePaths(TreeNode root) {
+        List<String> result = new ArrayList<>();
+        helper(root, "", result);
+        return result;
+    }
+    private void helper(TreeNode node, String str, List<String> result) {
+        if (node == null) {
+            return;
+        }
+        if (node.left == null && node.right == null) {
+            str += node.val;
+            result.add(str);
+            return;
+        }
+        helper(node.left, str + node.val + "->", result);
+        helper(node.right, str + node.val + "->", result);
+    }
+}
+```
+# Graph
+### 133. Clone Graph
+* Sol 1: DFS(Recursion)
+```
+public class Solution {
+    public UndirectedGraphNode cloneGraph(UndirectedGraphNode node) {
+        if (node == null) {
+            return null;
+        }
+        Map<UndirectedGraphNode, UndirectedGraphNode> map = new HashMap<>();
+        helper(node, map);
+        return map.get(node);
+    }
+    private void helper(UndirectedGraphNode node, Map<UndirectedGraphNode, UndirectedGraphNode> map) {
+    	UndirectedGraphNode cur = new UndirectedGraphNode(node.label);
+    	map.put(node, cur);
+    	for (UndirectedGraphNode neighbor : node.neighbors) {
+    		if (!map.containsKey(neighbor)) {
+				helper(neighbor, map);
+    		}
+    		cur.neighbors.add(map.get(neighbor));
+    	}
+    }
+}
+```
+### 207. Course Schedule
+* Sol 1: Topological Sort
+> **Trick**
+> 1. 数字为key的时候直接用arraylist即可，index=key
+```
+class Solution {
+    public boolean canFinish(int numCourses, int[][] prerequisites) {
+        List<Integer>[] outDegree = new ArrayList[numCourses];
+        int[] inDegree = new int[numCourses];
+        for(int i = 0; i < numCourses; i++) {
+            outDegree[i] = new ArrayList<Integer>();
+        }
+        for (int[] pre : prerequisites) {
+            outDegree[pre[1]].add(pre[0]);
+            inDegree[pre[0]]++;
+        }
+        int result = 0;
+        Queue<Integer> queue = new LinkedList<>();
+        for (int i = 0; i < numCourses; i++) {
+            if (inDegree[i] == 0) {
+                queue.offer(i);
+            }
+        }
+        while (!queue.isEmpty()) {
+            Integer cur = queue.poll();
+            result++;
+            for (int i = 0; i < outDegree[cur].size(); i++) {
+                Integer course = outDegree[cur].get(i);
+                inDegree[course]--;
+                if (inDegree[course] == 0) {
+                    queue.offer(course);
+                }
+            }
+        }
+        return result == numCourses;
+    }
+}
+```
 ### 695. Max Area of Island
 * Sol 1: DFS (Recursion) 但其实也可用return area不用全局变量
 ```
@@ -281,6 +525,92 @@ class Solution {
                 dfs(grid, newX, newY);
             }
         }
+    }
+}
+```
+
+# String
+### 339. Nested List Weight Sum
+> **Trick**
+> 1. 原来的recursion中是用global variable，但以下sol1要快1ms。
+* Sol 1: Divide& Conquer
+```
+class Solution {
+    public int depthSum(List<NestedInteger> nestedList) {
+        return helper(nestedList, 1);
+    }
+    private int helper(List<NestedInteger> nestedList, int depth) {
+        int result = 0;
+    	for (NestedInteger i : nestedList) {
+    		if (i.isInteger()) {
+    			result += depth * i.getInteger();
+    		} else {
+    			result += helper(i.getList(), depth + 1);
+    		}
+    	}
+        return result;
+    }
+}
+```
+### 394. Decode String
+* Sol 1: Recursion
+```
+class Solution {
+    public String decodeString(String s) {
+        StringBuilder sb = new StringBuilder();
+      	if (s == null || s.length() == 0) {
+      		return "";
+      	}
+        int i = 0;
+        while (i < s.length()) {
+        	if (Character.isLetter(s.charAt(i))) {
+        		sb.append(s.charAt(i));
+        	} else if (Character.isDigit(s.charAt(i))) {
+        		int times = 0;
+        		while (Character.isDigit(s.charAt(i))) {
+        			times = times * 10 + (s.charAt(i) - '0');
+        			i++;
+        		}
+        		int start = i + 1;
+        		int paren = 1;
+        		while (i < s.length() - 1 && paren != 0) {
+        			i++;
+        			if (s.charAt(i) == '[') {
+        				paren++;
+        			} else if (s.charAt(i) == ']'){
+        				paren--;
+        			}
+        		}
+        		String repeat = decodeString(s.substring(start, i));
+        		while (times > 0) {
+        			sb.append(repeat);
+                    times--;
+        		}
+        	}
+            i++;
+        }
+        return sb.toString();
+    }
+}
+```
+
+### 690. Employee Importance
+> **Trick**
+> 1. [TODO]List<Employee> 换成HashMap速度更快，不用每次都loop一遍。
+* Sol 1: DFS(Recursion)
+```
+class Solution {
+    public int getImportance(List<Employee> employees, int id) {
+        int result = 0;
+        for (Employee employee : employees) {
+            if (employee.id == id) {
+                result += employee.importance;
+                for (Integer sub : employee.subordinates) {
+                    result += getImportance(employees, sub);
+                }
+            }
+        }
+        return result;
     }
 }
 ```
