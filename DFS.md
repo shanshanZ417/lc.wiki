@@ -10,11 +10,15 @@ Divide & Conquer:
 [108. Convert Sorted Array to Binary Search Tree]
 [109. Convert Sorted List to Binary Search Tree]
 [111. Minimum Depth of Binary Tree]
-[112. Path Sum]
 [114. Flatten Binary Tree to Linked List]
 [116. Populating Next Right Pointers in Each Node]
 [124. Binary Tree Maximum Path Sum]
 [❤ 199. Binary Tree Right Side View]
+Path sum 
+[112. Path Sum](##112-path-sum)
+<br>[113. Path Sum II](##113-path-sum-ii)
+<br>[192. Sum Root to Leaf Numbers](#192-sum-root-to-leaf-numbers)
+
 
 ------------------
 <br>[337. House Robber III](#337-house-robber-iii)
@@ -213,6 +217,35 @@ class Solution {
     }
 }
 ```
+
+### 113. Path Sum II
+* Sol 1: DFS(Recursion)
+```
+class Solution {
+    public List<List<Integer>> pathSum(TreeNode root, int sum) {
+        List<List<Integer>> list = new ArrayList<>();
+        helper(root, sum, list, new ArrayList<Integer>());
+        return list;
+    }
+    private void helper(TreeNode root, int sum, List<List<Integer>> list, List<Integer> cur) {
+        if (root == null) {
+            return;
+        }
+        if (root.left == null && root.right == null) {
+            if (sum == root.val) {
+                cur.add(root.val);
+                list.add(new ArrayList<Integer>(cur));
+                cur.remove(cur.size() - 1);
+            }
+            return;
+        }
+        cur.add(root.val);
+        helper(root.left, sum - root.val, list, cur);
+        helper(root.right, sum - root.val, list, cur);
+        cur.remove(cur.size() - 1);
+    }
+}
+```
 ### 114. Flatten Binary Tree to Linked List
 * Sol 1: Iterative
 ```
@@ -358,6 +391,30 @@ class Solution {
     }
 }
 ```
+
+### 192. Sum Root to Leaf Numbers
+> **Trick**
+> 1. Use array to replace global variable 
+* Sol 1: DFS(Recursion)
+```
+class Solution {
+    public int sumNumbers(TreeNode root) {
+        int[] result = {0};
+        helper(root, "", result);
+        return result[0];
+    }
+    private void helper(TreeNode node, String str, int[] result) {
+        if (node == null) {
+            return;
+        }
+        if (node.left == null && node.right == null) {
+            result[0] += Integer.parseInt(str + node.val);
+        }
+        helper(node.left, str + node.val, result);
+        helper(node.right, str + node.val, result);
+    }
+}
+```
 ### 199. Binary Tree Right Side View
 * Sol 1: DFS (Recursion)
 ```
@@ -407,6 +464,7 @@ class Solution {
         return result;
     }
 }
+
 ```
 ### 257. Binary Tree Paths
 * Sol 1: DFS (Recursion)
