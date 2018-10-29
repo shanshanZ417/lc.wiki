@@ -7,5 +7,6 @@
 3. Add value to HashMap/HashSet
 <br> e.x. ```List<String> list = map.getOrDefault(key, new ArrayList<String>());```
 
-4. Convert int to String
+4. Convert int <-> String
 <br> ```str[index++] = String.valueOf(i);```
+<br> ```Integer.parseInt(s);```
