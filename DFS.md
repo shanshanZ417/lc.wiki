@@ -15,6 +15,9 @@ Divide & Conquer:
 [116. Populating Next Right Pointers in Each Node]
 [124. Binary Tree Maximum Path Sum]
 [❤ 199. Binary Tree Right Side View]
+
+------------------
+<br>[337. House Robber III](#337-house-robber-iii)
 # Graph
 [113. Clone Graph]
 [200. Number of Islands](https://github.com/shanshanZ417/lc/wiki/Union-Find#200-number-of-islands)
@@ -428,6 +431,34 @@ class Solution {
     }
 }
 ```
+
+
+------------------------
+### 337. House Robber III 
+> **Trick**
+> 1. 最原先的解法非常费时，其实和最后解法不无无相似之处。我的方法对于child是rob/not rob各算了两边，但最终的方法用int[2]一遍就返回出来。
+> 2. 解答非常好（https://leetcode.com/problems/house-robber-iii/discuss?orderBy=most_votes）
+* Sol 1: Divide& Conquer 
+```
+class Solution {
+    public int rob(TreeNode root) {
+        int[] result = helper(root);
+        return Math.max(result[0], result[1]);
+    }
+    private int[] helper(TreeNode node) {
+        if (node == null) {
+            return new int[2];
+        }
+        int[] left = helper(node.left);
+        int[] right = helper(node.right);
+        int[] result = new int[2];
+        result[0] = Math.max(left[0], left[1]) + Math.max(right[0], right[1]);
+        result[1] = node.val + left[0] + right[0];
+        return result;
+    }
+}
+``` 
+
 # Graph
 ### 133. Clone Graph
 * Sol 1: DFS(Recursion)
