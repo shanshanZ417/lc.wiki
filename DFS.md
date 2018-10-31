@@ -273,6 +273,7 @@ public class Solution {
 }
 ```
 * Sol 2: Iterative
+```
 public class Solution {
     public void connect(TreeLinkNode root) {
         if (root == null) {
