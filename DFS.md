@@ -79,8 +79,6 @@ class Solution {
     }
 }
 ```
-
-```
 ### 108. Convert Sorted Array to Binary Search Tree 
 * Sol 1: Divide& Conquer
 ```
@@ -102,6 +100,7 @@ class Solution {
 ```
 ### 109. Convert Sorted List to Binary Search Tree
 * Sol 1: Divide& Conquer
+```
 class Solution {
     public TreeNode sortedListToBST(ListNode head) {
        return helper(head, null);
@@ -120,6 +119,7 @@ class Solution {
         return node;
     }
 }
+```
 * Sol 2: Divide& Conquer-只用原函数recursion，容易错，不如带入start&end
 ```
 class Solution {
