@@ -14,10 +14,18 @@ Divide & Conquer:
 [116. Populating Next Right Pointers in Each Node]
 [124. Binary Tree Maximum Path Sum]
 [❤ 199. Binary Tree Right Side View]
-Path sum 
+<br>
+* #### Path sum 
 [112. Path Sum](#112-path-sum)
 <br>[113. Path Sum II](#113-path-sum-ii)
 <br>[437. Path Sum III](#437-pat-sum-iii)
+<br>[666. Path Sum IV](#666-path-sum-iv)
+<br>[124. Binary Tree Maximum Path Sum](#124-binary-tree-maximum-path-sum)
+<br>[192. Sum Root to Leaf Numbers](#192-sum-root-to-leaf-numbers)
+<br>[257. Binary Tree Paths](#257-binary-tree-paths)
+
+<br>[437. Path Sum III](#437-pat-sum-iii)
+
 <br>[192. Sum Root to Leaf Numbers](#192-sum-root-to-leaf-numbers)
 
 
