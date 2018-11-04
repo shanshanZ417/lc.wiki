@@ -574,7 +574,7 @@ class Solution {
 
 ### 687. Longest Univalue Path
 > **Trick**
-> 关键是update/return的时机(和之前有一道题目很像) update: Math.max(height, left + right); return: Math.max(left, right) + 1;
+> <br>关键是update/return的时机(和之前有一道题目很像) update: Math.max(height, left + right); return: Math.max(left, right) + 1;
 * Sol 1: DFS (Divide& Conquer)
 ```
 class Solution {
