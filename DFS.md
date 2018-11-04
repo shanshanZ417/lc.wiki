@@ -18,17 +18,13 @@ Divide & Conquer:
 * #### Path sum 
 [112. Path Sum](#112-path-sum)
 <br>[113. Path Sum II](#113-path-sum-ii)
-<br>[437. Path Sum III](#437-pat-sum-iii)
+<br>[437. Path Sum III](#437-path-sum-iii)
 <br>[666. Path Sum IV](#666-path-sum-iv)
+
 <br>[124. Binary Tree Maximum Path Sum](#124-binary-tree-maximum-path-sum)
 <br>[192. Sum Root to Leaf Numbers](#192-sum-root-to-leaf-numbers)
 <br>[257. Binary Tree Paths](#257-binary-tree-paths)
-
-<br>[437. Path Sum III](#437-pat-sum-iii)
-
-<br>[192. Sum Root to Leaf Numbers](#192-sum-root-to-leaf-numbers)
-
-
+<br>[687. Longest Univalue Path](#687-longest-univalue-path)
 ------------------
 <br>[337. House Robber III](#337-house-robber-iii)
 # Graph
@@ -581,59 +577,6 @@ class Solution {
         }
         helper(node.left, str + node.val, result);
         helper(node.right, str + node.val, result);
-    }
-}
-```
-### 257. Binary Tree Paths
-* Sol 1: DFS (Recursion)
-```
-class Solution {
-    public List<String> binaryTreePaths(TreeNode root) {
-        List<String> result = new ArrayList<>();
-        helper(root, "", result);
-        return result;
-    }
-    private void helper(TreeNode node, String str, List<String> result) {
-        if (node == null) {
-            return;
-        }
-        if (node.left == null && node.right == null) {
-            str += node.val;
-            result.add(str);
-            return;
-        }
-        helper(node.left, str + node.val + "->", result);
-        helper(node.right, str + node.val + "->", result);
-    }
-}
-```
-### 687. Longest Univalue Path
-> **Trick**
-> 1. 关键是update/return的时机(和之前有一道题目很像)
->    update: `Math.max(height, left + right);`
->    return: `Math.max(left, right) + 1;`
-* Sol 1: DFS (Divide& Conquer)
-```
-class Solution {
-    int result = 0;
-    public int longestUnivaluePath(TreeNode root) {
-        if (root == null) {
-            return result;
-        }
-        helper(root, root.val);
-        return result;
-    }
-    private int helper(TreeNode root, int val) {
-        if (root == null) {
-            return 0;
-        }
-        int left = helper(root.left, root.val);
-        int right = helper(root.right, root.val);
-        result = Math.max(result, left + right);
-        if (root.val == val) {
-            return Math.max(left, right) + 1;
-        }
-        return 0;
     }
 }
 ```
