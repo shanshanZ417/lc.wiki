@@ -54,6 +54,7 @@ class Solution {
     }
 }
 ```
+
 ### 101. Symmetric Tree
 * Sol 1: Divide& Conquer
 ```
@@ -71,6 +72,7 @@ class Solution {
     }
 }
 ```
+
 ### 104. Maximum Depth of Binary Tree
 * Sol 1: Divide& Conquer
 ```
@@ -83,6 +85,7 @@ class Solution {
     }
 }
 ```
+
 ### 108. Convert Sorted Array to Binary Search Tree 
 * Sol 1: Divide& Conquer
 ```
@@ -102,6 +105,7 @@ class Solution {
     }
 }
 ```
+
 ### 109. Convert Sorted List to Binary Search Tree
 * Sol 1: Divide& Conquer
 ```
@@ -151,6 +155,7 @@ class Solution {
     }
 }
 ```
+
 ### 110. Balanced Binary Tree
 * Sol 1: Bottom-up(Divide& Conquer)
 ```
@@ -193,6 +198,7 @@ class Solution {
     }
 }
 ```
+
 ### 111. Minimum Depth of Binary Tree
 * Sol 1: Divide& Conquer
 ```
@@ -204,6 +210,51 @@ class Solution {
         int left = minDepth(root.left);
         int right = minDepth(root.right);
         return (left == 0 || right == 0) ? left + right + 1 : Math.min(left, right) + 1;
+    }
+}
+```
+
+### 112. Path Sum
+* Sol 1: DFS(Divide& Conquer) 
+```
+class Solution {
+    public boolean hasPathSum(TreeNode root, int sum) {
+        if(root == null) {
+            return false;
+        }
+        if (root.left == null && root.right == null) {
+            return sum - root.val == 0;
+        }
+        return hasPathSum(root.left, sum - root.val) || hasPathSum(root.right, sum - root.val);
+    }
+}
+```
+
+### 113. Path Sum II
+* Sol 1: DFS(Recursion)
+```
+class Solution {
+    public List<List<Integer>> pathSum(TreeNode root, int sum) {
+        List<List<Integer>> list = new ArrayList<>();
+        helper(root, sum, list, new ArrayList<Integer>());
+        return list;
+    }
+    private void helper(TreeNode root, int sum, List<List<Integer>> list, List<Integer> cur) {
+        if (root == null) {
+            return;
+        }
+        if (root.left == null && root.right == null) {
+            if (sum == root.val) {
+                cur.add(root.val);
+                list.add(new ArrayList<Integer>(cur));
+                cur.remove(cur.size() - 1);
+            }
+            return;
+        }
+        cur.add(root.val);
+        helper(root.left, sum - root.val, list, cur);
+        helper(root.right, sum - root.val, list, cur);
+        cur.remove(cur.size() - 1);
     }
 }
 ```
@@ -378,6 +429,7 @@ class Solution {
     }
 }
 ```
+
 ### 199. Binary Tree Right Side View
 * Sol 1: DFS (Recursion)
 ```
@@ -428,51 +480,7 @@ class Solution {
     }
 }
 ```
-----------------------------
-### 112. Path Sum
-* Sol 1: DFS(Divide& Conquer) 
-```
-class Solution {
-    public boolean hasPathSum(TreeNode root, int sum) {
-        if(root == null) {
-            return false;
-        }
-        if (root.left == null && root.right == null) {
-            return sum - root.val == 0;
-        }
-        return hasPathSum(root.left, sum - root.val) || hasPathSum(root.right, sum - root.val);
-    }
-}
-```
 
-### 113. Path Sum II
-* Sol 1: DFS(Recursion)
-```
-class Solution {
-    public List<List<Integer>> pathSum(TreeNode root, int sum) {
-        List<List<Integer>> list = new ArrayList<>();
-        helper(root, sum, list, new ArrayList<Integer>());
-        return list;
-    }
-    private void helper(TreeNode root, int sum, List<List<Integer>> list, List<Integer> cur) {
-        if (root == null) {
-            return;
-        }
-        if (root.left == null && root.right == null) {
-            if (sum == root.val) {
-                cur.add(root.val);
-                list.add(new ArrayList<Integer>(cur));
-                cur.remove(cur.size() - 1);
-            }
-            return;
-        }
-        cur.add(root.val);
-        helper(root.left, sum - root.val, list, cur);
-        helper(root.right, sum - root.val, list, cur);
-        cur.remove(cur.size() - 1);
-    }
-}
-```
 ### 437. Path Sum III
 * Sol 1: DFS(Recursion)
 ```
@@ -500,6 +508,7 @@ class Solution {
     }
 }
 ```
+
 ### 666. Path Sum IV
 > **Trick**
 > 1. 此题重点是要建立映射关系。把level+pos当作key，与value映射。
@@ -534,49 +543,6 @@ class Solution {
         if (map.containsKey(right)) {
             helper(right, cur, result, map);
         }
-    }
-}
-```
-
-### 124. Binary Tree Maximum Path Sum
-* Sol 1: DFS (Divide& Conquer)
-```
-class Solution {
-    int max = Integer.MIN_VALUE;
-    public int maxPathSum(TreeNode root) {
-        helper(root);
-        return max;
-    }
-    private int helper(TreeNode root) {
-        if (root == null) {
-            return 0;
-        }
-        int left = Math.max(0, helper(root.left));  
-        int right = Math.max(0, helper(root.right));
-        int cur = left + right + root.val;
-        max = Math.max(cur, max);
-        return Math.max(left, right) + root.val;
-    }
-}
-```
-### 129. Sum Root to Leaf Numbers
-* Sol 1: DFS (Recursion)
-```
-class Solution {
-    public int sumNumbers(TreeNode root) {
-        int[] result = {0};
-        helper(root, "", result);
-        return result[0];
-    }
-    private void helper(TreeNode node, String str, int[] result) {
-        if (node == null) {
-            return;
-        }
-        if (node.left == null && node.right == null) {
-            result[0] += Integer.parseInt(str + node.val);
-        }
-        helper(node.left, str + node.val, result);
-        helper(node.right, str + node.val, result);
     }
 }
 ```
