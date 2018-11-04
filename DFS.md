@@ -4,16 +4,18 @@ Divide & Conquer:
 
 
 # Tree
-[100. Same Tree]
-[101. Symmetric Tree]
-[104. Maximum Depth of Binary Tree](#104-maximum-depth-of-binary-tree)
-[108. Convert Sorted Array to Binary Search Tree]
-[109. Convert Sorted List to Binary Search Tree]
-[111. Minimum Depth of Binary Tree]
-[114. Flatten Binary Tree to Linked List]
-[116. Populating Next Right Pointers in Each Node]
-[124. Binary Tree Maximum Path Sum]
-[❤ 199. Binary Tree Right Side View]
+[100. Same Tree](#100-same-tree)
+<br>[101. Symmetric Tree](#101-symmetric-tree)
+<br>[104. Maximum Depth of Binary Tree](#104-maximum-depth-of-binary-tree)
+<br>[108. Convert Sorted Array to Binary Search Tree](#108-convert-sorted-array-to-binary-search-tree)
+<br>[109. Convert Sorted List to Binary Search Tree](#109-convert-sorted-list-to-binary-search-tree)
+<br>[111. Minimum Depth of Binary Tree](#111-minimum-depth-of-binary-tree)
+<br>[114. Flatten Binary Tree to Linked List](114-flatten-binary-tree-to-linked-list)
+<br>[116. Populating Next Right Pointers in Each Node](116-populating-next-right-pointers-in-each-node)
+<br>[124. Binary Tree Maximum Path Sum](#124-binary-tree-maximum-path-sum)
+<br>[❤ 199. Binary Tree Right Side View](#199-binary-tree-right-side-view)
+<br>[257. Binary Tree Paths](#257-binary-tree-paths)
+<br>[687. Longest Univalue Path](#687-longest-univalue-path)
 <br>
 * #### Path sum 
 [112. Path Sum](#112-path-sum)
@@ -22,8 +24,6 @@ Divide & Conquer:
 <br>[666. Path Sum IV](#666-path-sum-iv)
 <br>[124. Binary Tree Maximum Path Sum](#124-binary-tree-maximum-path-sum)
 <br>[192. Sum Root to Leaf Numbers](#192-sum-root-to-leaf-numbers)
-<br>[257. Binary Tree Paths](#257-binary-tree-paths)
-<br>[687. Longest Univalue Path](#687-longest-univalue-path)
 
 ------------------
 <br>[337. House Robber III](#337-house-robber-iii)
