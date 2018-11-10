@@ -1,12 +1,24 @@
-1. Need to use List<List<Integer>> graph in signature 
-<br> e.x. ```private void buildGraph(List<List<Integer>> graph, int n, int[][] edges){...}```
+### Primitive type& String
+Convert int <-> String
+<br> e.x. ```str[index++] = String.valueOf(i);```
+<br> e.x. ```Integer.parseInt(s);```
 
-2. ArrayList Initialization
+Split String
+<br> e.x. ```for (String temp : path.split("/"))```
+(//ab/c/../) --> ("","ab","c","..")
+
+### Array& ArrayList
+ArrayList Initialization
 <br> e.x. ```List<String> supplierNames = Arrays.asList("sup1", "sup2", "sup3");```
 
-3. Add value to HashMap/HashSet
+### HashTable
+HashSet Initialization
+<br> e.x. ```Set<String> skip = new HashSet<>(Arrays.asList("..",".",""));```
+
+Add value to HashMap/HashSet
 <br> e.x. ```List<String> list = map.getOrDefault(key, new ArrayList<String>());```
 
-4. Convert int <-> String
-<br> ```str[index++] = String.valueOf(i);```
-<br> ```Integer.parseInt(s);```
+### Generic 
+Need to use List<List<Integer>> graph in signature 
+<br> e.x. ```private void buildGraph(List<List<Integer>> graph, int n, int[][] edges){...}```
+
