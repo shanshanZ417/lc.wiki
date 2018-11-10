@@ -1,3 +1,7 @@
+# Stack
+[71. Simplify Path](#71-simplify-path)
+
+# Monotone Stack
 ### Notes ###
 https://zhuanlan.zhihu.com/p/26465701
 
@@ -5,6 +9,38 @@ https://zhuanlan.zhihu.com/p/26465701
 <br>[84. Largest Rectangle in Histogram](#84-largest-rectangle-in-histogram)
 <br>[85. Maximal Rectangle](#85-maximal-rectangle)
 <br>[42. Trapping Rain Water](#42-trapping-rain-water)
+
+
+### 71. Simplify Path
+> **Trick**
+> 1. corner case: `/..hidden`也算是文件名字
+> 2. 使用`/`来split，更加general和high level的去想问题，而不是细节的去想文件名称只能是a-z，这样会使得implementation变得太细节繁琐，代码不美，基本也都会出错。
+```
+class Solution {
+    public String simplifyPath(String path) {
+        Deque<String> stack = new LinkedList<>();
+        Set<String> skip = new HashSet<>(Arrays.asList("..",".",""));
+        for (String temp : path.split("/")) {
+            if (temp.equals("..")) {
+                if (!stack.isEmpty()) {
+                    stack.pollLast();
+                } 
+            } else if(!skip.contains(temp)){
+                stack.offerLast(temp);
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        while (!stack.isEmpty()){
+            sb.insert(0, stack.pollLast());
+            sb.insert(0, "/");
+        }
+        if (sb.length() == 0) {
+            return "/";
+        }
+        return sb.toString();
+    }
+}
+```
 
 ### 496. Next Greater Element I
 ```
