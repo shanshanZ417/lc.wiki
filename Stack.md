@@ -1,5 +1,6 @@
 # Stack
 [71. Simplify Path](#71-simplify-path)
+[456. 132 Pattern](#456-132-pattern)
 
 # Monotone Stack
 ### Notes ###
@@ -38,6 +39,74 @@ class Solution {
             return "/";
         }
         return sb.toString();
+    }
+}
+```
+### 456. 132 Pattern
+> ** Trick ** 
+> 1. 用stack存的是j，同时maintain k来保证stack里面所有j都大于k。如果有更大的值进来，那就等于形成了一个更优的i > k 的这样一个组合。
+> 2. 之所以要所有的nums[i]都放进去，是因为要确保找到k在可能范围内足够大，这样找到对应的i可能性比较大。
+* Sol 1: Stack + one pass
+```
+class Solution {
+    public boolean find132pattern(int[] nums) {
+        int third = Integer.MIN_VALUE;
+        Deque<Integer> stack = new LinkedList<>();
+        for (int i = nums.length - 1; i >= 0; i--) {
+            if (nums[i] < third) {
+                return true;
+            }
+            while (!stack.isEmpty() && nums[i] > stack.peekLast()) {
+                third = stack.pollLast();
+            }
+            stack.offerLast(nums[i]);
+        }
+        return false;
+    }
+}
+```
+* Sol 2: Brute force(optimized)
+如果想找到132，如果能maintain一个最小的i，那么那就等于形成了一个更优的i < j 或者 i < k。再用一个O(n)去看看有没有合适的k即可。
+```
+class Solution {
+    public boolean find132pattern(int[] nums) {
+        int min = Integer.MAX_VALUE;
+        for (int i = 0; i < nums.length - 1; i++) {
+            min = Math.min(min, nums[i]);
+            for (int j = i + 1; j < nums.length; j++) {
+                if (nums[j] > min && nums[j] < nums[i]) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
+```
+*Sol 3: Stack + two pass
+```
+class Solution {
+    public boolean find132pattern(int[] nums) {
+        int[] min = new int[nums.length];
+        int cur_min = Integer.MAX_VALUE;
+        for (int i = 0; i < nums.length; i++) {
+            cur_min = Math.min(cur_min, nums[i]);
+            min[i] = cur_min;
+        }
+        Deque<Integer> stack = new LinkedList<>();
+        for (int i = nums.length - 1; i >= 0; i--) {
+            if (nums[i] <= min[i]) {
+                continue;
+            }
+            while (!stack.isEmpty() && min[i] >= stack.peekLast()) {
+                stack.pollLast();
+            }
+            if (!stack.isEmpty() && nums[i] > stack.peekLast()) {
+                return true;
+            }
+            stack.offerLast(nums[i]);
+        }
+        return false;
     }
 }
 ```
