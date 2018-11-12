@@ -43,7 +43,7 @@ class Solution {
 }
 ```
 ### 456. 132 Pattern
-> ** Trick ** 
+> **Trick** 
 > 1. 用stack存的是j，同时maintain k来保证stack里面所有j都大于k。如果有更大的值进来，那就等于形成了一个更优的i > k 的这样一个组合。
 > 2. 之所以要所有的nums[i]都放进去，是因为要确保找到k在可能范围内足够大，这样找到对应的i可能性比较大。
 * Sol 1: Stack + one pass
