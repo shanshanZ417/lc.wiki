@@ -66,7 +66,7 @@ class Solution {
 }
 ```
 * Sol 2: Brute force(optimized)
-如果想找到132，如果能maintain一个最小的i，那么那就等于形成了一个更优的i < j 或者 i < k。再用一个O(n)去看看有没有合适的k即可。
+<br>如果想找到132，如果能maintain一个最小的i，那么那就等于形成了一个更优的i < j 或者 i < k。再用一个O(n)去看看有没有合适的k即可。
 ```
 class Solution {
     public boolean find132pattern(int[] nums) {
