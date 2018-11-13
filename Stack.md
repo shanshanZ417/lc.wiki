@@ -1,6 +1,6 @@
 # Stack
 [71. Simplify Path](#71-simplify-path)
-[456. 132 Pattern](#456-132-pattern)
+<br>[456. 132 Pattern](#456-132-pattern)
 
 # Monotone Stack
 ### Notes ###
@@ -83,7 +83,7 @@ class Solution {
     }
 }
 ```
-*Sol 3: Stack + two pass
+* Sol 3: Stack + two pass
 ```
 class Solution {
     public boolean find132pattern(int[] nums) {
