@@ -1,6 +1,6 @@
 # Stack
 [71. Simplify Path](#71-simplify-path)
-<br>[456. 132 Pattern](#456-132-pattern)
+<br>[❤ 456. 132 Pattern](#456-132-pattern)
 
 # Monotone Stack
 ### Notes ###
