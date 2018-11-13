@@ -7,6 +7,7 @@
 https://zhuanlan.zhihu.com/p/26465701
 
 [❤ 496. Next Greater Element I](#496-next-greater-element-i)
+[503. Next Greater Element II](#503-next-greater-element-ii)
 <br>[84. Largest Rectangle in Histogram](#84-largest-rectangle-in-histogram)
 <br>[85. Maximal Rectangle](#85-maximal-rectangle)
 <br>[42. Trapping Rain Water](#42-trapping-rain-water)
@@ -138,6 +139,52 @@ class Solution {
     }
 }
 ```
+
+### 503. Next Greater Element II
+> **Trick**
+> 1. Circular array 一般可以extend成2*num.length ?
+* Sol 1: 和I思想一样，只不过变成circular。
+```
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        Deque<Integer> stack = new LinkedList<>();
+        int[] result = new int[nums.length];
+        for (int i = 0; i < nums.length; i++) {
+            result[i] = -1;
+            while (!stack.isEmpty() && nums[i] > nums[stack.peekLast()]) {
+                result[stack.pollLast()] = nums[i];
+            }
+            stack.offerLast(i);
+        }
+        for (int i = 0; i < nums.length; i++) {
+            while (!stack.isEmpty() && nums[i] > nums[stack.peekLast()]) {
+                result[stack.pollLast()] = nums[i];
+            }
+        }
+        return result;
+    }
+}
+/* 一模一样，只不过写在一个for loop中。
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        Deque<Integer> stack = new LinkedList<>();
+        int[] result = new int[nums.length];
+        for (int i = 0; i < nums.length * 2; i++) {
+            int index = i % nums.length;
+            if (i < nums.length) {
+                result[index] = -1;
+            }
+            while (!stack.isEmpty() && nums[index] > nums[stack.peekLast()]) {
+                result[stack.pollLast()] = nums[index];
+            }
+            stack.offerLast(index);
+        }
+        return result;
+    }
+}
+*/
+```
+
 ### 84. Largest Rectangle in Histogram
 ```
 class Solution {
