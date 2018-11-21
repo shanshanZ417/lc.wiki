@@ -8,8 +8,11 @@ Radix sort: https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
 
 [280. Wiggle Sort](#280-wiggle-sort)
 <br>[324. Wiggle Sort II](#324-wiggle-sort-ii)
+Self-defined sort order
 [23. Merge k Sorted Lists](#23-merge-k-sorted-lists)
 <br>[56. Merge Intervals](#56-merge-intervals)
+<br>[179. Largest Number](#179-largest-number)
+Sort Algo
 <br>[❤️147. Insertion Sort List](#147-insertion-sort-list)
 <br>[❤️148. Sort List](#148-sort-list)
 ### 23. Merge k Sorted Lists 
@@ -144,6 +147,37 @@ class Solution {
             head.next = right;
         }
         return dummy.next;
+    }
+}
+```
+
+### 179. Largest Number
+> **Trick** 
+> 1. order的方式定义比较巧妙`(str2 + str1).compareTo(str1 + str2)`
+> 2. 考虑到[0,0,0]->"0"的corner case。
+* Sol 1: Array sort
+```
+class Solution {
+    public String largestNumber(int[] nums) {
+        String[] str = new String[nums.length];
+        int index = 0;
+        for (int i : nums) {
+            str[index++] = String.valueOf(i);
+        }
+        Arrays.sort(str, new Comparator<String>(){
+           @Override
+            public int compare(String str1, String str2) {
+                return (str2 + str1).compareTo(str1 + str2);
+            }
+        });
+        if (str[0].charAt(0) == '0') {
+            return "0";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (String s : str){
+            sb.append(s);
+        }
+        return sb.toString();
     }
 }
 ```
