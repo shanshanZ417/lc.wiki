@@ -12,9 +12,12 @@ Radix sort: https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
 [23. Merge k Sorted Lists](#23-merge-k-sorted-lists)
 <br>[56. Merge Intervals](#56-merge-intervals)
 <br>[179. Largest Number](#179-largest-number)
+<br>[252. Meeting Rooms](#252-meeting-rooms)
 #### Sort Algo
 [❤️147. Insertion Sort List](#147-insertion-sort-list)
 <br>[❤️148. Sort List](#148-sort-list)
+#### Two pointers
+[75. Sort Colors](#75-sort-colors)
 ### 23. Merge k Sorted Lists 
 * Sol 1: PriorityQueue
 ```
@@ -76,6 +79,31 @@ class Solution {
         }
         result.add(tmp);
         return result;
+    }
+}
+```
+
+### 75. Sort Colors
+> **Trick** 
+> 1. [i...j...k]：i左边不包含i是0，k右边不包含k是2，[i-j)是1，[j-k]是未探索部分。
+* Sol 1: Three pointers
+```
+class Solution {
+    public void sortColors(int[] nums) {
+        int zero = 0;
+        int cur = 0;
+        int two = nums.length - 1;
+        while (cur <= two) {
+            if (nums[cur] == 0 && cur >= zero) {
+                nums[cur] = nums[zero];
+                nums[zero++] = 0;
+            } else if (nums[cur] == 2) {
+                nums[cur] = nums[two];
+                nums[two--] = 2;
+            } else {
+                cur++;
+            }
+        }
     }
 }
 ```
@@ -178,6 +206,71 @@ class Solution {
             sb.append(s);
         }
         return sb.toString();
+    }
+}
+```
+
+### 252. Meeting Rooms
+> **Trick** 
+> 1. i1.start.compareTo(i2.start); --> int cannot be dereferenced(int being a primitive, is not an object and thus does not have any methods, thus when you try and call .compareTo on it, you get an error.)
+> 2. 
+* Sol 1: Array sort
+```
+class Solution {
+    public boolean canAttendMeetings(Interval[] intervals) {
+        if (intervals == null || intervals.length == 0) {
+            return true;
+        }
+        Arrays.sort(intervals, new Comparator<Interval>(){
+            @Override
+            public int compare(Interval i1, Interval i2) {
+                return i1.start - i2.start;
+            }
+        });
+        for (int i = 1; i < intervals.length; i++) {
+            if (intervals[i].start < intervals[i - 1].end) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+```
+
+### 253. Meeting Rooms II
+> **Trick** 
+> 1. `minHeap.peek().end = i.end;`是错的。PriorityQueue在add addAll后会进行元素重排序，其余操作不会触发元素重排序。当外部修改元素后，需先删掉元素，再插入元素，以保持正确的顺序。
+* Sol 1: Array sort + PriorityQueue
+```
+class Solution {
+    public int minMeetingRooms(Interval[] intervals) {
+        if (intervals == null || intervals.length == 0) {
+            return 0;
+        }
+        Arrays.sort(intervals, new Comparator<Interval>(){
+            @Override
+            public int compare(Interval i1, Interval i2){
+                return i1.start - i2.start;
+            }
+        });
+        PriorityQueue<Interval> minHeap = new PriorityQueue<>(new Comparator<Interval>(){
+            @Override
+            public int compare(Interval i1, Interval i2){
+                return i1.end - i2.end;
+            }
+        });
+        for (Interval i : intervals) {
+            if (minHeap.isEmpty()) {
+                minHeap.offer(i);
+            } else if (minHeap.peek().end <= i.start) {
+                Interval cur = minHeap.poll();
+                cur.end = i.end;
+                minHeap.offer(cur);
+            } else {
+                minHeap.offer(i);
+            }
+        }
+        return minHeap.size();   
     }
 }
 ```
