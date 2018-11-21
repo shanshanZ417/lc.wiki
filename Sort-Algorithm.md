@@ -1,12 +1,19 @@
-Radix Sort: https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
+| Sorting Algo  | Time complexity | Space complexity  | Worst time | stability |
+| ------------- |:---------------:|:-----------------:|:----------:|:---------:|
+| Merge sort    | O(nlog(n))      | O(n)              | n/a        | yes       |
+| Insertion sort| O(n^2)          | O(1)              | n/a        | yes       |
+
+Merge sort: https://www.jianshu.com/p/bb82dca89e2d
+Radix sort: https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
 
 [280. Wiggle Sort](#280-wiggle-sort)
 <br>[324. Wiggle Sort II](#324-wiggle-sort-ii)
 [23. Merge k Sorted Lists](#23-merge-k-sorted-lists)
 <br>[56. Merge Intervals](#56-merge-intervals)
+<br>[147. Insertion Sort List](#147-insertion-sort-list)
 <br>[❤️148. Sort List](#148-sort-list)
 ### 23. Merge k Sorted Lists 
-* Sol 1: 
+* Sol 1: PriorityQueue
 ```
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
@@ -37,7 +44,7 @@ class Solution {
 ```
 
 ### 56. Merge Intervals
-* Sol 1: 
+* Sol 1: PriorityQueue
 ```
 class Solution {
     public List<Interval> merge(List<Interval> intervals) {
@@ -70,8 +77,35 @@ class Solution {
 }
 ```
 
+### 147. Insertion Sort List
+> **Trick** 
+> 1. 需要保证 1⃣️每次loop的head 2⃣️下一个需要sort的item 3⃣️LinkedList保证链接准确
+> 2. 1⃣️直接用dummy实现 2⃣️开头的时候就要更新 3⃣️这个我在犹豫的是：从哪里开始排（第一个就ok不要想的复杂）；排过之后的item.next怎么搞（这个有点牛逼，开始的时候绝对不能dummy.next = head,如果dummy.next = null我们可以保证cur.next = null不会出环也不会有问题--> 想像成一个新的头部，没必要和后面的ListNode连起来。）。
+* Sol 1: 其实就是LinkedList上的**insertion sort**
+```
+class Solution {
+    public ListNode insertionSortList(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        ListNode start = dummy;
+        ListNode cur = head;
+        ListNode nextCur = null;
+        while (cur != null) {
+            nextCur = cur.next;
+            while (start.next != null && start.next.val < cur.val){
+                start = start.next;
+            }
+            cur.next = start.next;
+            start.next = cur;
+            start = dummy;
+            cur = nextCur;
+        }
+        return dummy.next;
+    }
+}
+```
+
 ### 148. Sort List
-* Sol 1: 
+* Sol 1: 其实就是LinkedList上的**merge sort**
 ```
 class Solution {
     public ListNode sortList(ListNode head) {
