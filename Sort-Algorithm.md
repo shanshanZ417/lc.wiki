@@ -2,6 +2,7 @@
 | ------------- |:---------------:|:-----------------:|:----------:|:---------:|
 | Merge sort    | O(nlog(n))      | O(n)              | n/a        | yes       |
 | Insertion sort| O(n^2)          | O(1)              | n/a        | yes       |
+| Radix sort    | O(n)当k足够小    | O(n)              | O(kn)~K(n) | yes       |
 
 Merge sort: https://www.jianshu.com/p/bb82dca89e2d
 Radix sort: https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
@@ -16,6 +17,7 @@ Radix sort: https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
 #### Sort Algo
 [❤️147. Insertion Sort List](#147-insertion-sort-list)
 <br>[❤️148. Sort List](#148-sort-list)
+<br>[164. Maximum Gap](#164-maximum-gap)
 #### Two pointers
 [75. Sort Colors](#75-sort-colors)
 ### 23. Merge k Sorted Lists 
@@ -175,6 +177,44 @@ class Solution {
             head.next = right;
         }
         return dummy.next;
+    }
+}
+```
+
+### 164. Maximum Gap
+* Sol 1: Radix Sort
+```
+class Solution {
+    public int maximumGap(int[] nums) {
+        int max = Integer.MIN_VALUE;
+        for (int i = 0; i < nums.length; i++) {
+            max = Math.max(max, nums[i]);
+        }
+        for (int i = 1; max/i > 0; i = i*10) {
+            radixSort(nums, i);
+        }
+        int result = 0;
+        for (int i = 1; i < nums.length; i++) {
+            result = Math.max(result, nums[i] - nums[i -1]);
+        }
+        return result;
+    }
+    private void radixSort(int[] nums, int digit) {
+        int[] sortedNums = new int[nums.length];
+        int[] bucket = new int[10];
+        for (int i = 0; i < nums.length; i++) {
+            bucket[(nums[i]/digit)%10]++;
+        }
+        for (int i = 1; i < bucket.length; i++) {
+            bucket[i] += bucket[i - 1];
+        }
+        for (int i = nums.length - 1; i >= 0; i--) {
+            sortedNums[bucket[(nums[i]/digit)%10] - 1] = nums[i];
+            bucket[(nums[i]/digit)%10]--;
+        }
+        for (int i = 0 ; i < nums.length; i++){
+            nums[i] = sortedNums[i];
+        }
     }
 }
 ```
