@@ -5,7 +5,7 @@
 | Radix sort    | O(n)当k足够小    | O(n)              | O(kn)~K(n) | yes       |
 
 Merge sort: https://www.jianshu.com/p/bb82dca89e2d
-<br>Bucket sort/Radix sort:
+<br>Bucket sort/Radix sort/Counting sort(线性的排序算法)
 <br>https://www.byvoid.com/zhs/blog/sort-radix
 <br>https://www.cs.usfca.edu/~galles/visualization/RadixSort.html
 
