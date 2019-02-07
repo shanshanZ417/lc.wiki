@@ -3,6 +3,7 @@
 <br>[❤ 261. Graph Valid Tree](#261-graph-valid-tree)
 <br>[305. Number of Islands II](#305-number-of-islands-ii)
 <br>[323. Number of Connected Components in an Undirected Graph](#323-number-of-connected-components-in-an-undirected-graph)
+<br>[399. Evaluate Division](#399-evaluate-division)
 <br>[547. Friend Circles](#547-friend-circles)
 <br>[684. Redundant Connection](#684-redundant-connection)
 <br>[❤ 721. Accounts Merge](#721-accounts-merge)
@@ -403,6 +404,103 @@ class UnionFind {
 }
 ```
 * Sol 2/3: DFS/BFS space complexity太高，把edges存成HashMap/ArrayList
+
+
+### 399. Evaluate Division
+> **Trick**
+> 1. 
+> 2. 
+
+* Sol 1: Union Find
+```
+class Solution {
+    public double[] calcEquation(String[][] equations, double[] values, String[][] queries) {
+        Map<String, String> parent = new HashMap<>();
+        Map<String, Double> dist = new HashMap<>();
+        double[] result = new double[queries.length];
+        
+        for (int i = 0; i < equations.length; i++) {
+            String parent1 = find(equations[i][0], parent, dist);
+            String parent2 = find(equations[i][1], parent, dist);
+            parent.put(parent1, parent2);
+            dist.put(parent1, dist.get(equations[i][1]) * values[i] / dist.get(equations[i][0]));
+        }
+        for (int i = 0; i < queries.length; i++) {
+            if (!parent.containsKey(queries[i][0]) || !parent.containsKey(queries[i][1])) {
+                result[i] = -1.0;
+                continue;
+            }
+            String parent1 = find(queries[i][0], parent, dist);
+            String parent2 = find(queries[i][1], parent, dist);
+            if (!parent1.equals(parent2)) {
+                result[i] = -1.0;
+                continue;
+            }
+            result[i] = dist.get(queries[i][0]) / dist.get(queries[i][1]); 
+        }
+        return result;
+    }
+    private String find(String var, Map<String, String> parent, Map<String, Double> dist) {
+        if (!parent.containsKey(var)) {
+            parent.put(var, var);
+            dist.put(var, 1.0);
+            return var;
+        }
+        if (parent.get(var).equals(var)) {
+            return var;
+        }
+        String upperLevel = find(parent.get(var), parent, dist);
+        dist.put(var, dist.get(var) * dist.get(parent.get(var)));
+        parent.put(var, upperLevel);
+        return upperLevel;
+    }
+}
+```
+
+* Sol 2: DFS
+```
+class Solution {
+    public double[] calcEquation(String[][] equations, double[] values, String[][] queries) {
+    	Map<String, Map<String, Double>> dists = new HashMap<>();
+    	double[] result = new double[queries.length];
+
+    	buildMap(equations, values, dists);
+
+    	for (int i = 0; i < queries.length; i++) {
+    		result[i] = findPath(queries[i][0], queries[i][1], new HashSet<>(), dists);
+    	}
+
+    	return result;
+
+    }
+    private Double findPath(String start, String end, Set<String> visited, Map<String, Map<String, Double>> dists) {
+    	if (!dists.containsKey(start)) {
+    		return -1.0;
+    	}
+    	if (dists.get(start).containsKey(end)) {
+    		return dists.get(start).get(end);
+    	}
+    	visited.add(start);
+    	for (Map.Entry<String, Double> dist : dists.get(start).entrySet()) {
+    		if (!visited.contains(dist.getKey())) {
+    			double edge = findPath(dist.getKey(), end, visited, dists);
+    			if (edge != -1.0) {
+    				return dist.getValue() * edge;
+    			}
+    		}
+    	}
+    	return -1.0;
+    }
+    private void buildMap(String[][] equations, double[] values, Map<String, Map<String, Double>> dists) {
+    	for (int i = 0; i < equations[0].length; i++) {
+    		dists.putIfAbsent(equations[i][0], new HashMap<String, Double>());
+    		dists.get(equations[i][0]).put(equations[i][1], values[i]);
+    		dists.putIfAbsent(equations[i][1], new HashMap<String, Double>());
+    		dists.get(equations[i][1]).put(equations[i][0], values[i]);
+    	}
+    }
+}
+```
 
 ### 547. Friend Circles
 > **Trick**
