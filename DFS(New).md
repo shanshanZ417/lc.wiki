@@ -40,3 +40,27 @@
 骚瞎了
 BFS + DFS：[126. Word Ladder II]
 
+
+BFS 
+权值为1的shortest path
+[127. Word Ladder]
+[286. Walls and Gates]
+连通性问题
+[207. Course Schedule]
+[210. Course Schedule II]
+
+树的层级遍历
+[102. Binary Tree Level Order Traversal]
+[107. Binary Tree Level Order Traversal II]
+[103. Binary Tree Zigzag Level Order Traversal]
+
+比较特殊的一道BFS
+[133. Clone Graph]
+
+BFS & DFS都无所谓的（基本我是用DFS写）
+[130. Surrounded Regions]
+[200. Number of Islands]
+
+BFS & DFS & UF都无所谓的（基本我是用UF写, 涉及到xxx和xxx有没有关系，是不是一国的）
+[305. Number of Islands II]
+[261. Graph Valid Tree]
