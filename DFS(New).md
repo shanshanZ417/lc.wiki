@@ -24,6 +24,7 @@
 [51. N-Queens]
 [78. Subsets]
 [90. Subsets II]
+[131. Palindrome Partitioning]
 
 枚举型DFS（需要中间状态记录）
 [282. Expression Add Operators]
@@ -32,7 +33,9 @@
 [425. Word Squares]
 
 需要DP或者memorialization的（否则会TLE）
+[131. Palindrome Partitioning]不用dp也能过。
 [377. Combination Sum IV]
+
 
 骚瞎了
 BFS + DFS：[126. Word Ladder II]
