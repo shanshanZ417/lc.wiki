@@ -64,3 +64,8 @@ BFS & DFS都无所谓的（基本我是用DFS写）
 BFS & DFS & UF都无所谓的（基本我是用UF写, 涉及到xxx和xxx有没有关系，是不是一国的）
 [305. Number of Islands II]
 [261. Graph Valid Tree]
+
+
+DP 有两种实现方式
+- 递推
+- 记忆化搜索
