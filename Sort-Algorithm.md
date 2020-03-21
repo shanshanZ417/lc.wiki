@@ -1,8 +1,21 @@
 | Sorting Algo  | Time complexity | Space complexity  | Worst time | stability |
 | ------------- |:---------------:|:-----------------:|:----------:|:---------:|
+| quick sort    | O(nlog(n))      | O(n)              | O(n^2)      | no       |
 | Merge sort    | O(nlog(n))      | O(n)              | n/a        | yes       |
 | Insertion sort| O(n^2)          | O(1)              | n/a        | yes       |
 | Radix sort    | O(n)当k足够小    | O(n)              | O(kn)~K(n) | yes       |
+
+### Quick sort  
+https://blog.csdn.net/weshjiness/article/details/8660583
+
+O(nlgn)取决于recursion tree的深度，幸运选的好每次都是中位数，那么两边都一半一半再继续下面的sort。深度是lgn，每次需要loop n, n/2, n/4... 的item，所以average O(nlgn)
+但如果每次正好选到最大或者最小，那么每次只能一半是1个，一半是剩下的，整个tree就是个高度为n的歇着画的tree，那么时间复杂度最差为O(n^2)。
+例如[2,3,1,4,5] 选到 pivot = 1，那么[1 3 2 4 5], left = 1, right = 0, 右边还剩下4个。
+
+implementation中，如果while(nums[l] < pivot) 和 while(nums[r] > pivot)的话，最后变成，左边都是小于等于的值，右边都是大于等于的值。quick sort的< 或 > 是为了pivot value两边保持尽量一样多的分割，做到nlogn的时间复杂度，因为pivot选取可能会很极端，造成最差时间复杂度是n^2。
+
+如果是rainbow sort中, while(nums[l] <= pivot) 和 while(nums[r] > pivot)的话，最后变成，左边都是小于等于的值，右边都是大于的值。比如[2,1,1,2,2] k=2 这个问题，如果用 < 或 > 分割，那么最后 right->end 的数就全都是2，2，2，但是我们不知道right->end部分会不会有1，所以右半部分的colorFrom和colorTo我们给的还是1和2，但是后边只有2没有1了，就会stackoverflow。  
+
 
 Merge sort: https://www.jianshu.com/p/bb82dca89e2d
 <br>Bucket sort/Radix sort/Counting sort(线性的排序算法)
