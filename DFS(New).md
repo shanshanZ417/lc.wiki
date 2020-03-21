@@ -1,3 +1,10 @@
+**Backtracking, recursion, dfs, dp之间关系**  
+https://www.zhihu.com/question/266403334   
+Backtracking is a more general purpose algorithm.  
+Depth-First search is a specific form of backtracking related to searching tree structures.  
+One starts at the root (selecting some node as the root in the graph case) and explores as far as possible along each branch before backtracking.  
+Backtracking, though, can be used on any type of structure where portions of the domain can be eliminated - whether or not it is a logical tree.   
+
 # DFS
 **基本概念**  
 
