@@ -4,6 +4,10 @@
 | Merge sort    | O(nlog(n))      | O(n)              | n/a        | yes       |
 | Insertion sort| O(n^2)          | O(1)              | n/a        | yes       |
 | Radix sort    | O(n)当k足够小    | O(n)              | O(kn)~K(n) | yes       |
+| Bucket sort    |     |             |  | yes       |
+
+### Bucket sort  
+当sort by frequency的时候可以考虑Bucket sort    
 
 ### Quick sort  
 https://blog.csdn.net/weshjiness/article/details/8660583
