@@ -1,6 +1,6 @@
 | Sorting Algo  | Time complexity | Space complexity  | Worst time | stability |
 | ------------- |:---------------:|:-----------------:|:----------:|:---------:|
-| quick sort    | O(nlog(n))      | O(n)              | O(n^2)      | no       |
+| quick sort    | O(nlog(n))      | O(lgn)              | O(n^2)      | no       |
 | Merge sort    | O(nlog(n))      | O(n)              | n/a        | yes       |
 | Insertion sort| O(n^2)          | O(1)              | n/a        | yes       |
 | Radix sort    | O(n)当k足够小    | O(n)              | O(kn)~K(n) | yes       |
