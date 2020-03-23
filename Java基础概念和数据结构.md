@@ -1,3 +1,59 @@
+### Interface vs Abstract class  
+ 
+
+| /  | Abstract class  | Interface |
+| ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- |
+| ------------- | ------------- | ------------- |
+
+Abstract class
+
+Interface
+
+实例化
+
+不能
+
+不能
+
+类
+
+一种继承关系，一个类只能使用一次继承关系。可以通过继承多个接口实现多重继承
+
+一个类可以实现多个interface
+
+数据成员
+
+可有自己的
+
+静态的不能被修改即必须是static final，一般不在此定义
+
+方法
+
+可以私有的，非abstract方法，必须实现
+
+不可有私有的，默认是public，abstract 类型
+
+变量
+
+可有私有的，默认是friendly 型，其值可以在子类中重新定义，也可以重新赋值
+
+不可有私有的，默认是public static final 型，且必须给其初值，实现类中不能重新定义，不能改变其值。
+
+设计理念
+
+表示的是“is-a”关系
+
+表示的是“like-a”关系
+
+实现
+
+需要继承，要用extends
+
+要用implements
+
+
 ### TreeMap  
 TreeMap is Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a Comparator provided at map creation time, depending on which constructor is used You will need to provide comparator for Comparator<? super K> so your comparator should compare on keys.  
 TreeMap class implements Map interface similar to HashMap class. The main difference between them is that HashMap is an unordered collection while TreeMap is sorted in the ascending order of its keys. TreeMap is unsynchronized collection class which means it is not suitable for thread-safe operations until unless synchronized explicitly.  
@@ -73,7 +129,7 @@ Q: 什么是 Open Hashing 什么是 Closed Hashing
 Q: 什么是 Rehashing(重哈希)
 
 
-Overriding vs Overloading
+### Overriding vs Overloading. 
 区别1
 Overloading happens at compile-time while Overriding happens at runtime
 区别2： private & final method问题
