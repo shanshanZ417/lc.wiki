@@ -1,3 +1,11 @@
+**Data Encapsulation: Data Abstraction and Access Labels**  
+| Modifier  | Class  | Package | Subclass | World |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
+| public | Y | Y | Y | Y |
+| protected | Y | Y | Y | N |
+| no modifier | Y | Y | N | N |
+| private | Y | N | N | N |
+
 ### Interface vs Abstract class  
  https://blog.csdn.net/b271737818/article/details/3950245
 
