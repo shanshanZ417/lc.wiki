@@ -158,6 +158,16 @@ class accessMember{
     }
 } 
 ```
+### TreeSet  
+A NavigableSet implementation based on a TreeMap. The elements are ordered using their natural ordering, or by a Comparator provided at set creation time, depending on which constructor is used.  
+**API**  
+* E ceiling(E e)  the least element in this set greater than or equal to the given element, or null
+* E first()  the first (lowest) element currently in this set.  
+* E floor(E e) the greatest element in this set less than or equal to the given element, or null     
+* E pollFirst() Retrieves and removes the first (lowest) element, or returns null  
+* E pollLast() Retrieves and removes the last (highest) element, or returns null   
+* boolean remove(Object o)  
+
 
 ### TreeMap  
 TreeMap is Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a Comparator provided at map creation time, depending on which constructor is used You will need to provide comparator for Comparator<? super K> so your comparator should compare on keys.  
