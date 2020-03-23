@@ -56,14 +56,64 @@ public class FileRuleExtension implements FileRule {
 - (1) inherit the properties of the interface. 
 - (2) contain the same methods as the interface. 除非实现class也被定义成abstract。If a class implements an interface and does not provide method bodies for all functions specified in the interface, then the class must be declared abstract.    
 
-
-
 **Abstract class**  
-- abstrct class的子类都必须要实现已经声明的抽象方法。
-- 尽管interface实现类及abstrct class的子类都必须要实现相应的抽象方法，但实现的形式不同。。而abstract class的子类可以有选择地实现。
-- 是Abastract class中并非所有的方法都是抽象的，只有那些冠有abstract的方法才是抽象的，子类必须实现。那些没有abstract的方法，在Abstrct class中必须定义方法体。
+- abstract class除了不能实例化对象之外，类的其它功能依然存在，成员变量、成员方法和构造方法的访问方式和普通类一样。
+- abstract class的子类可以有选择地实现抽象方法。
+- 一是Abastract class中并非所有的方法都是抽象的，只有那些冠有abstract的方法才是抽象的，子类必须实现。那些没有abstract的方法，在Abstrct class中必须定义方法体。
 - 二是abstract class的子类在继承它时，对非抽象方法既可以直接继承，也可以覆盖；而对抽象方法，可以选择实现，也可以通过再次声明其方法为抽象的方式，无需实现，留给其子类来实现，但此类必须也声明为抽象类。既是抽象类，当然也不能实例化。
+```java
+public abstract class Employee
+{
+   // 成员变量
+   private String name;
+   private String address;
+   private int number;
+   //构造器
+   public Employee(String name, String address, int number)
+   {
+      System.out.println("Constructing an Employee");
+      this.name = name;
+      this.address = address;
+      this.number = number;
+   }
+   // 抽象方法
+   public abstract void mailCheck();
+   // 成员方法
+   public double computePay()
+   {
+     System.out.println("Inside Employee computePay");
+     return 0.0;
+   }
+}
+public class Salary extends Employee
+{
+   private double salary; // Annual salary
+   //构造器
+   public Salary(String name, String address, int number, double
+      salary)
+   {
+       super(name, address, number);
+       setSalary(salary);
+   }
+   // 实现abstract class
+   public void mailCheck()
+   {
+       System.out.println("Within mailCheck of Salary class ");
+       System.out.println("Mailing check to " + getName()
+       + " with salary " + salary);
+   }
+   // 重写方法
+   @Override
+   public double computePay()
+   {
+      System.out.println("Computing salary pay for " + getName());
+      return salary/52;
+   }
+ 
+   //其余代码
+}
 
+```
 
 **Static method vs instance method**  
 - 在外部调用静态方法时，可以使用"类名.方法名"的方式，也可以使用"对象名.方法名"的方式。而实例方法只有后面这种方式。也就是说，调用静态方法可以无需创建对象。
