@@ -1,58 +1,105 @@
 ### Interface vs Abstract class  
- 
+ https://blog.csdn.net/b271737818/article/details/3950245
 
 | /  | Abstract class  | Interface |
 | ------------- | ------------- | ------------- |
-| ------------- | ------------- | ------------- |
-| ------------- | ------------- | ------------- |
-| ------------- | ------------- | ------------- |
+| ------------- | ------------- | Interfaces specify what a class must do and not how. It is the blueprint of the class. |
+| instantiate | N | N |
+| class | 一种Inheritance关系，一个类只能使用一次继承关系。可以通过继承多个接口实现多重继承 | 一个类可以实现多个interface |
+| method | 可以私有的，非abstract方法，必须实现 | 不可有私有的，默认是public，abstract 类型 |
+| variable | 可有私有的，默认是friendly 型，其值可以在子类中重新定义，也可以重新赋值 | 不可有私有的，默认是public static final 型，且必须给其初值，实现类中不能重新定义，不能改变其值 |
+| 设计理念 | 表示的是“is-a”关系 | 表示的是“is-a”关系/has a? |
+| 实现 | 需要继承，要用extends | 要用implements |
 
-Abstract class
+**interface**  
+```java
+interface <interface_name> {
+    
+    // declare constant fields
+    // declare methods that abstract by default.
+}
+```
+```java
+// A simple interface 
+ public interface FileRule {
+      // public, static and final 
+      final int a = 10; 
+      
+      // public and abstract method
+      public boolean match(File f);
+  }
+ 
+// A class that implements the interface.
+public class FileRuleExtension implements FileRule {
+      // self-owned variable 
+      final private String ext;
+ 
+      // constractor
+      public FileRuleExtension(String ext) {
+          this.ext = ext;
+      }
+ 
+      // implementing the abstract method
+      @Override
+      public boolean match(File f) {
+          return f.getName().endsWith("." + ext);
+      }
+  }
+ 
+```
+**interface本身**  
+- 在接口中，all method are abstract
+- 接口只可以定义static final成员变量。
+- interface中的每一个方法都是抽象方法，都只是声明的 (declaration, 没有方法体)。
 
-Interface
+**实现类**  
+- (1) inherit the properties of the interface. 
+- (2) contain the same methods as the interface. 除非实现class也被定义成abstract。If a class implements an interface and does not provide method bodies for all functions specified in the interface, then the class must be declared abstract.    
 
-实例化
 
-不能
 
-不能
+**Abstract class**  
+- abstrct class的子类都必须要实现已经声明的抽象方法。
+- 尽管interface实现类及abstrct class的子类都必须要实现相应的抽象方法，但实现的形式不同。。而abstract class的子类可以有选择地实现。
+- 是Abastract class中并非所有的方法都是抽象的，只有那些冠有abstract的方法才是抽象的，子类必须实现。那些没有abstract的方法，在Abstrct class中必须定义方法体。
+- 二是abstract class的子类在继承它时，对非抽象方法既可以直接继承，也可以覆盖；而对抽象方法，可以选择实现，也可以通过再次声明其方法为抽象的方式，无需实现，留给其子类来实现，但此类必须也声明为抽象类。既是抽象类，当然也不能实例化。
 
-类
 
-一种继承关系，一个类只能使用一次继承关系。可以通过继承多个接口实现多重继承
-
-一个类可以实现多个interface
-
-数据成员
-
-可有自己的
-
-静态的不能被修改即必须是static final，一般不在此定义
-
-方法
-
-可以私有的，非abstract方法，必须实现
-
-不可有私有的，默认是public，abstract 类型
-
-变量
-
-可有私有的，默认是friendly 型，其值可以在子类中重新定义，也可以重新赋值
-
-不可有私有的，默认是public static final 型，且必须给其初值，实现类中不能重新定义，不能改变其值。
-
-设计理念
-
-表示的是“is-a”关系
-
-表示的是“like-a”关系
-
-实现
-
-需要继承，要用extends
-
-要用implements
-
+**Static method vs instance method**  
+- 在外部调用静态方法时，可以使用"类名.方法名"的方式，也可以使用"对象名.方法名"的方式。而实例方法只有后面这种方式。也就是说，调用静态方法可以无需创建对象。
+- 静态方法在访问本类的成员时，只允许访问静态成员（即静态成员变量和静态方法），而不允许访问实例成员变量和实例方法；实例方法则无此限制。
+```java
+// case 1
+public class invokeStaticMethod{
+　　public static void main(String args[]){
+　　    hasStaticMethod.callMe();  //不创建对象，直接调用静态方法    
+　　    hasStaticMethod oa = new hasStaticMethod();   //创建一个对象
+　　    oa.callMe();      //利用对象来调用静态方法
+   }
+}
+// case 2
+class accessMember{
+    private static int sa; //定义一个静态成员变量
+    private int ia;  //定义一个实例成员变量
+    //下面定义一个静态方法
+    static void statMethod(){
+　　    int i = 0;    //正确，可以有自己的局部变量sa = 10;   
+　　    //正确，静态方法可以使用静态变量
+　    　otherStat();  
+　    　//正确，可以调用静态方法
+　    　ia = 20;   //错误，不能使用实例变量
+　    　insMethod();  //错误，不能调用实例方法
+    }  
+    static void otherStat(){} 
+    //下面定义一个实例方法 
+    void  insMethod(){
+　　    int i = 0;    //正确，可以有自己的局部变量
+　　    sa = 15;    //正确，可以使用静态变量
+　　    ia = 30;    //正确，可以使用实例变量
+　    　statMethod();   //正确，可以调用静态方法
+    }
+} 
+```
 
 ### TreeMap  
 TreeMap is Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a Comparator provided at map creation time, depending on which constructor is used You will need to provide comparator for Comparator<? super K> so your comparator should compare on keys.  
