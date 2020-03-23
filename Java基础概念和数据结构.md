@@ -1,3 +1,49 @@
+### TreeMap  
+TreeMap is Red-Black tree based NavigableMap implementation. It is sorted according to the natural ordering of its keys, or by a Comparator provided at map creation time, depending on which constructor is used You will need to provide comparator for Comparator<? super K> so your comparator should compare on keys.  
+TreeMap class implements Map interface similar to HashMap class. The main difference between them is that HashMap is an unordered collection while TreeMap is sorted in the ascending order of its keys. TreeMap is unsynchronized collection class which means it is not suitable for thread-safe operations until unless synchronized explicitly.  
+```
+TreeMap<Integer, String> tmap = new TreeMap<Integer, String>();
+
+      /*Adding elements to TreeMap*/
+      tmap.put(1, "Data1");
+
+       /*Adding comparator to TreeMap*/
+      SortedSet<Map.Entry<String, Double>> sortedset = new TreeSet<Map.Entry<String, Double>>(
+            new Comparator<Map.Entry<String, Double>>() {
+                @Override
+                public int compare(Map.Entry<String, Double> e1,Map.Entry<String, Double> e2) {
+                    return e1.getValue().compareTo(e2.getValue());
+                }
+            });
+      sortedset.addAll(myMap.entrySet());
+
+      /* Display content using Iterator*/
+      Set set = tmap.entrySet();
+      Iterator iterator = set.iterator();
+      while(iterator.hasNext()) {
+         Map.Entry mentry = (Map.Entry)iterator.next();
+      }
+```
+
+**API**  
+* Map.Entry<K,V> ceilingEntry(K key)
+* K ceilingKey(K key)  the least key greater than or equal to the given key, or null 
+* Map.Entry<K,V> floorEntry(K key)
+* K floorKey(K key)   greatest key less than or equal to the given key or null
+* Map.Entry<K,V> higherEntry(K key)
+* K higherKey(K key)  the least key strictly greater than the given key, or null
+* lowerEntry(K key)
+* lowerKey(K key) the greatest key strictly less than the given key, or null
+* Map.Entry<K,V> firstEntry()
+* K firstKey()
+* Map.Entry<K,V> lastEntry()
+* K lastKey()
+* Map.Entry<K,V> pollFirstEntry()
+* Map.Entry<K,V> pollLastEntry()
+* V remove(Object key)
+* V replace(K key, V value)
+
+
 ### Hash  
 https://en.wikipedia.org/wiki/Hash_table  
 **Q**: Hash Table, Hash Map 和 Hash Set 的区别是啥  
