@@ -5,6 +5,14 @@ Depth-First search is a specific form of backtracking related to searching tree 
 One starts at the root (selecting some node as the root in the graph case) and explores as far as possible along each branch before backtracking.  
 Backtracking, though, can be used on any type of structure where portions of the domain can be eliminated - whether or not it is a logical tree.   
 
+最短路径
+简单图 → BFS
+复杂图 → Dijkstra, SPFA(一般面试不考这个)
+
+最长路径
+图可以分层 → Dynamic Programming
+不可以分层 → DFS
+
 # DFS
 **基本概念**  
 
@@ -50,10 +58,25 @@ Backtracking, though, can be used on any type of structure where portions of the
 [126. Word Ladder II]
 
 # BFS 
+**判断条件**（什么时候使用BFS)  
+* 图的遍历 Traversal in Graph
+  * 层级遍历 Level Order Traversal 
+  * 由点及面 Connected Component
+  * Serialization & Deserialization
+  * 拓扑排序 Topological Sorting
+* 最短路径 Shortest Path in Simple Graph
+  * 仅限简单图求最短路径:即,图中每条边长度都是1,或者边长都相等
+  * 复杂图 → Dijkstra, SPFA
+* 非递归的方式找所有方案 Iteration solution for all possible results
+
 Queue 的基本作用就是用来做BFS
+
+### 题目
 * 权值为1的shortest path  
 [127. Word Ladder]
 [286. Walls and Gates]
+
+
 * 连通性问题
 [207. Course Schedule]
 [210. Course Schedule II]
@@ -65,6 +88,9 @@ Queue 的基本作用就是用来做BFS
 
 * 比较特殊的一道BFS
 [133. Clone Graph]
+
+* Serialization (BFS & DFS都无所谓)
+
 
 * BFS & DFS都无所谓的（基本我是用DFS写）
 [130. Surrounded Regions]
