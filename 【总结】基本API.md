@@ -21,6 +21,9 @@ Foo[] array = list.toArray(new Foo[0]);
 str.split(" ");
 
 
+# Array
+Arrays.toString(array);//存的是primitive不是object，所以和其他的不太一样。
+
 # ArrayList
 list.add(1, str) // add(int index, E element)
 
