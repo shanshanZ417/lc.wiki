@@ -27,3 +27,8 @@ Arrays.toString(array);//存的是primitive不是object，所以和其他的不�
 # ArrayList
 list.add(1, str) // add(int index, E element)
 
+# Stream
+boxed to Integer
+```
+Arrays.stream(nums2).boxed().collect(Collectors.toSet());
+```
